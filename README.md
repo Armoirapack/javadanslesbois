@@ -297,9 +297,16 @@ de type captcha.
 
 ### En cas de problème
 
-- La page affiche « problème technique » : le fichier `contact-reglages.ini` est absent, mal placé ou
-  l'adresse est incorrecte. Les erreurs sont notées dans les journaux (logs) de l'hébergement, visibles dans
-  l'espace client OVH.
+- La page affiche « problème technique » : regarder l'adresse dans la barre du navigateur, elle indique
+  la cause (`contact.html?cause=…`) :
+
+  | Code | Signification |
+  |---|---|
+  | `reglages-introuvable` | `contact-reglages.ini` absent, mal nommé (`.ini.txt` ?) ou mal placé |
+  | `dossier-parent-inaccessible` | l'hébergement interdit au script de lire le dossier au-dessus du site |
+  | `destinataire-invalide` | le fichier est trouvé, mais la ligne `destinataire = "…"` manque ou l'adresse est fausse |
+  | `expediteur-invalide` | la ligne facultative `expediteur` contient une adresse fausse |
+  | `mail-refuse` | l'hébergement a refusé l'envoi (voir « E-mails de scripts » dans l'espace client OVH) |
 - Aucun message reçu alors que la page dit « envoyé » : regarder dans le dossier **spam** de la boîte de
   réception.
 - Le formulaire ne fonctionne pas en ouvrant la page par double-clic : il faut le serveur, donc le site en ligne.

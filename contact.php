@@ -35,10 +35,14 @@ $max = ['nom' => 100, 'email' => 200, 'sujet' => 150, 'message' => 5000];
 
 /* --- Renvoie le visiteur vers la page Contact, à l'endroit indiqué ---
    Les repères (#envoye, #erreur-saisie, #erreur-envoi) affichent le
-   message correspondant de contact.html, sans JavaScript. */
-function retourContact($repere)
+   message correspondant de contact.html, sans JavaScript.
+   En cas d'erreur technique, un code court est ajouté à l'adresse
+   (ex. contact.html?cause=reglages-introuvable#erreur-envoi) : il aide
+   au diagnostic sans rien révéler (ni chemin, ni adresse e-mail). */
+function retourContact($repere, $cause = '')
 {
-    header('Location: contact.html#' . $repere, true, 303);
+    $parametre = $cause !== '' ? '?cause=' . $cause : '';
+    header('Location: contact.html' . $parametre . '#' . $repere, true, 303);
     exit;
 }
 
@@ -91,7 +95,9 @@ if (!$valide) {
 //    En cas de problème, la cause précise est notée dans les journaux d'erreurs de l'hébergement.
 if (!is_readable($fichierReglages)) {
     error_log('Formulaire de contact : fichier de réglages introuvable ou illisible : ' . $fichierReglages);
-    retourContact('erreur-envoi');
+    // Distinguer « dossier parent inaccessible » (restriction de l'hébergeur) de « fichier absent »
+    $cause = @is_dir(dirname($fichierReglages)) ? 'reglages-introuvable' : 'dossier-parent-inaccessible';
+    retourContact('erreur-envoi', $cause);
 }
 // Le Bloc-notes de Windows ajoute parfois un caractère invisible (BOM) en tête de fichier : on le retire
 $texteReglages = preg_replace('/^\xEF\xBB\xBF/', '', (string) file_get_contents($fichierReglages));
@@ -100,11 +106,11 @@ $destinataire = is_array($reglages) && isset($reglages['destinataire']) ? trim($
 $expediteur = is_array($reglages) && !empty($reglages['expediteur']) ? trim($reglages['expediteur']) : $expediteurParDefaut;
 if (filter_var($destinataire, FILTER_VALIDATE_EMAIL) === false) {
     error_log('Formulaire de contact : ligne « destinataire = "…" » absente ou adresse invalide dans ' . $fichierReglages);
-    retourContact('erreur-envoi');
+    retourContact('erreur-envoi', 'destinataire-invalide');
 }
 if (filter_var($expediteur, FILTER_VALIDATE_EMAIL) === false) {
     error_log('Formulaire de contact : adresse « expediteur » invalide dans ' . $fichierReglages);
-    retourContact('erreur-envoi');
+    retourContact('erreur-envoi', 'expediteur-invalide');
 }
 
 // 6. Composition de l'e-mail (texte brut, encodage UTF-8)
@@ -134,6 +140,6 @@ $envoye = mail($destinataire, $objet, $corps, $entetes, '-f' . $expediteur);
 
 if (!$envoye) {
     error_log('Formulaire de contact : échec de la fonction mail() (envoi d\'e-mails par les scripts désactivé ou bloqué chez OVH ?)');
-    retourContact('erreur-envoi');
+    retourContact('erreur-envoi', 'mail-refuse');
 }
 retourContact('envoye');
