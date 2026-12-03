@@ -17,6 +17,8 @@ archives*/
 *.sql.gz
 *.zip
 *.php
+# … sauf le script du formulaire de contact, écrit pour le nouveau site
+!contact.php
 wp-config*
 wp-content/
 wp-admin/
@@ -29,6 +31,8 @@ wp-includes/
 *.pem
 identifiants*
 mots-de-passe*
+# Réglages du formulaire de contact (adresse de réception) : sur le serveur uniquement
+*.ini
 
 # --- Fichiers créés automatiquement par Windows, macOS et les éditeurs ---
 Thumbs.db

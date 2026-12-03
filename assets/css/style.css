@@ -398,6 +398,86 @@ audio {
     font-size: 0.9rem;
 }
 
+/* Formulaire de contact (contact.html) : une étiquette au-dessus de chaque champ */
+.formulaire {
+    max-width: 40rem;
+}
+
+.formulaire label {
+    display: block;
+    margin: 1rem 0 0.25rem;
+    font-weight: bold;
+}
+
+.formulaire label .note {
+    font-weight: normal;
+}
+
+.formulaire input,
+.formulaire textarea {
+    width: 100%;
+    padding: 0.5rem;
+    border: 2px solid var(--olive);
+    background: #fff;
+    color: var(--texte);
+    font: inherit;
+}
+
+.formulaire textarea {
+    resize: vertical;               /* agrandissable en hauteur seulement */
+}
+
+.formulaire input:focus-visible,
+.formulaire textarea:focus-visible,
+.formulaire button:focus-visible {
+    outline: 3px solid var(--rouge);
+    outline-offset: 2px;
+}
+
+.formulaire button {
+    padding: 0.6rem 1.5rem;
+    border: 0;
+    background: var(--rouge);
+    color: var(--creme);
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.formulaire button:hover {
+    background: var(--rouge-fonce);
+}
+
+/* Champ piège anti-robots : placé hors de l'écran (et non « display: none »,
+   que certains robots savent repérer) */
+.piege {
+    position: absolute;
+    left: -9999px;
+}
+
+/* Messages après l'envoi du formulaire : masqués, sauf celui visé par
+   l'adresse (#envoye, #erreur-saisie, #erreur-envoi, grâce à :target) */
+.alerte {
+    display: none;
+    padding: 0.75rem 1rem;
+    border-left: 6px solid;
+    font-weight: bold;
+}
+
+.alerte:target {
+    display: block;
+}
+
+.alerte-ok {
+    background: #e3efd0;
+    border-color: #4f6b1f;
+}
+
+.alerte-erreur {
+    background: #f6d9d3;
+    border-color: var(--rouge);
+}
+
 
 /* ---------------------------------------------------------------------
    5. Galeries photos

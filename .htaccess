@@ -11,6 +11,22 @@ Options -Indexes
     Require all denied
 </FilesMatch>
 
+# Aucun script PHP ne peut s'exécuter sur ce site, SAUF contact.php (formulaire de contact).
+# Protection si un fichier PHP malveillant était un jour déposé sur le serveur
+# (c'est ainsi que l'ancien site avait été piraté).
+# Attention : l'ordre compte, la règle de contact.php doit rester APRÈS le blocage général.
+<FilesMatch "\.(php\d?|phtml|phar|inc)$">
+    Require all denied
+</FilesMatch>
+<Files "contact.php">
+    Require all granted
+</Files>
+
+# Fichiers de réglages (.ini) : jamais lisibles depuis le web
+<FilesMatch "\.ini$">
+    Require all denied
+</FilesMatch>
+
 # Le modèle de page (modele.html) sert à créer les pages, ce n'est pas une page du site
 <Files "modele.html">
     Require all denied

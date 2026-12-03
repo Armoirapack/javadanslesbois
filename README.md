@@ -3,8 +3,9 @@
 Site de l'**association Gwallspered** (Bégard), organisatrice du festival **Java dans les Bois** de 1998 à 2025.
 
 C'est un site **statique** : de simples fichiers HTML (le contenu) et CSS (la mise en forme), sans base de
-données, sans PHP et sans outil de construction. Il suffit d'un éditeur de texte pour le modifier, et d'un
-navigateur pour le tester.
+données et sans outil de construction. Il suffit d'un éditeur de texte pour le modifier, et d'un
+navigateur pour le tester. Seule exception : un petit script PHP, `contact.php`, envoie par e-mail les
+messages du formulaire de contact (section 10).
 
 Ce choix est volontaire : l'ancien site WordPress (gwallspered.org) a été piraté. Un site statique n'a presque
 rien à pirater et ne demande aucune mise à jour de sécurité.
@@ -22,6 +23,7 @@ rien à pirater et ne demande aucune mise à jour de sécurité.
 7. [Tester sur son ordinateur](#7-tester-sur-son-ordinateur)
 8. [Enregistrer les modifications avec Git](#8-enregistrer-les-modifications-avec-git)
 9. [Publier sur l'hébergement OVH](#9-publier-sur-lhébergement-ovh)
+10. [Formulaire de contact](#10-formulaire-de-contact)
 
 ---
 
@@ -32,6 +34,7 @@ javadanslesbois/
 ├── index.html          page d'accueil
 ├── *.html              les autres pages, toutes au même niveau que index.html
 ├── modele.html         modèle à copier pour créer une page (pas une page du site)
+├── contact.php         envoi par e-mail du formulaire de contact (seul fichier PHP, section 10)
 ├── assets/
 │   ├── css/style.css   toute la mise en forme du site, commentée
 │   ├── js/menu.js      seul script : met en évidence la page en cours dans le menu (facultatif)
@@ -56,8 +59,8 @@ sur le serveur, le fichier `.htaccess` en bloque l'accès aux visiteurs (ainsi q
 
 ## 2. Règles à respecter
 
-- **Aucun fichier PHP**, aucun code de l'ancien site WordPress. Seuls des textes et des images vérifiés
-  peuvent être repris, à la main.
+- **Aucun autre fichier PHP** que `contact.php`, aucun code de l'ancien site WordPress. Seuls des textes et
+  des images vérifiés peuvent être repris, à la main. (Le `.htaccess` bloque d'ailleurs tout autre fichier PHP.)
 - **Aucun mot de passe, identifiant ou clé** dans le dépôt : il peut devenir public.
 - **Aucune donnée personnelle** (adresses, téléphones, listes de bénévoles) sans l'accord des personnes concernées.
 - **Noms de fichiers** : minuscules, sans accents ni espaces, mots séparés par des tirets.
@@ -245,3 +248,58 @@ dans le dossier `www/`.
 Tout le dépôt est copié sur le serveur, d'où le rôle du fichier `.htaccess` (section 1).
 
 Les identifiants OVH et FTP ne doivent jamais être écrits dans ce dépôt.
+
+---
+
+## 10. Formulaire de contact
+
+La page `contact.html` contient un formulaire. À l'envoi, le script `contact.php` vérifie le message et le
+transmet par e-mail (fonction `mail()` de l'hébergement OVH). Rien n'est enregistré sur le serveur.
+
+### Adresse de réception : un fichier de réglages, hors du dépôt
+
+Le dépôt étant public, l'adresse qui reçoit les messages n'est pas dans le code. Elle est dans un fichier
+`contact-reglages.ini`, à déposer **une seule fois** sur le serveur, par FTP (FileZilla, WinSCP…), dans le
+dossier **au-dessus** de `www/` (la racine de l'hébergement), pour qu'il soit inaccessible depuis le web :
+
+```
+(racine de l'hébergement OVH)
+├── contact-reglages.ini    ← ici
+└── www/                    ← le site, déployé depuis GitHub
+    └── contact.php
+```
+
+Contenu du fichier (texte brut, encodage UTF-8) :
+
+```ini
+; Réglages du formulaire de contact de javadanslesbois.org
+; Adresse qui reçoit les messages du formulaire
+destinataire = "adresse.de.reception@exemple.fr"
+; Facultatif : adresse d'expédition (par défaut ne-pas-repondre@javadanslesbois.org)
+; expediteur = "ne-pas-repondre@javadanslesbois.org"
+```
+
+Pour changer d'adresse de réception, il suffit de modifier ce fichier sur le serveur : aucun déploiement à faire.
+Le fichier est ignoré par Git (`*.ini` dans `.gitignore`) : ne jamais le mettre dans le dépôt.
+
+### Répondre à un message
+
+Les messages arrivent avec l'objet `[javadanslesbois.org] …`. Le bouton **Répondre** de la messagerie
+écrit directement à la personne (son adresse est dans le champ « Répondre à »).
+
+### Protection contre le spam
+
+- Un **champ piège**, invisible pour les visiteurs : les robots le remplissent, et leur message est ignoré.
+- Les messages contenant plus de 3 liens sont ignorés.
+
+Si le spam devient gênant, on pourra ajouter une question simple (« Combien font 3 + 4 ? ») ou un service
+de type captcha.
+
+### En cas de problème
+
+- La page affiche « problème technique » : le fichier `contact-reglages.ini` est absent, mal placé ou
+  l'adresse est incorrecte. Les erreurs sont notées dans les journaux (logs) de l'hébergement, visibles dans
+  l'espace client OVH.
+- Aucun message reçu alors que la page dit « envoyé » : regarder dans le dossier **spam** de la boîte de
+  réception.
+- Le formulaire ne fonctionne pas en ouvrant la page par double-clic : il faut le serveur, donc le site en ligne.

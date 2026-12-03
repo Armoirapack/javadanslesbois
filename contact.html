@@ -48,7 +48,46 @@
 
     <h1>Contact</h1>
 
-    <p class="chapo">Un formulaire de contact sera bientôt disponible sur cette page.</p>
+    <p class="chapo">Une question, un souvenir à partager, une photo à retirer&nbsp;? Écrivez-nous avec ce formulaire,
+        nous vous répondrons par e-mail.</p>
+
+    <!-- Messages affichés après l'envoi : contact.php renvoie vers contact.html#envoye
+         (ou #erreur-saisie, #erreur-envoi) et seul le message visé apparaît (règle .alerte:target). -->
+    <p id="envoye" class="alerte alerte-ok" role="status">Merci, votre message a bien été envoyé. Nous vous
+        répondrons dès que possible.</p>
+    <p id="erreur-saisie" class="alerte alerte-erreur" role="alert">Le message n'a pas été envoyé&nbsp;: vérifiez
+        que votre nom, votre adresse e-mail et votre message (au moins 10 caractères) sont bien remplis.</p>
+    <p id="erreur-envoi" class="alerte alerte-erreur" role="alert">Désolés, le message n'a pas pu être envoyé à
+        cause d'un problème technique. Merci de réessayer plus tard.</p>
+
+    <!-- Formulaire de contact : envoyé à contact.php, qui le transmet par e-mail à l'association -->
+    <form id="formulaire" class="formulaire" action="contact.php" method="post">
+        <p>Tous les champs sont obligatoires, sauf l'objet.</p>
+
+        <label for="nom">Votre nom</label>
+        <input type="text" id="nom" name="nom" maxlength="100" autocomplete="name" required>
+
+        <label for="email">Votre adresse e-mail <span class="note">(pour vous répondre)</span></label>
+        <input type="email" id="email" name="email" maxlength="200" autocomplete="email" required>
+
+        <label for="sujet">Objet <span class="note">(facultatif)</span></label>
+        <input type="text" id="sujet" name="sujet" maxlength="150">
+
+        <label for="message">Votre message</label>
+        <textarea id="message" name="message" rows="8" minlength="10" maxlength="5000" required></textarea>
+
+        <!-- Champ piège contre les robots : invisible pour les visiteurs, il doit rester vide -->
+        <div class="piege" aria-hidden="true">
+            <label for="site">Ne pas remplir ce champ</label>
+            <input type="text" id="site" name="site" tabindex="-1" autocomplete="off">
+        </div>
+
+        <p class="note">Votre nom, votre adresse et votre message nous sont transmis par e-mail, uniquement pour vous
+            répondre&nbsp;; ils ne sont pas enregistrés sur le site. Voir les
+            <a href="mentions-legales.html">mentions légales</a>.</p>
+
+        <button type="submit">Envoyer le message</button>
+    </form>
 
     <p>Attention&nbsp;: les anciennes adresses e-mail en <strong>@gwallspered.org</strong> ne sont plus celles de
         l'association. Le nom de domaine gwallspered.org ne nous appartient plus&nbsp;: n'écrivez pas à ces adresses
