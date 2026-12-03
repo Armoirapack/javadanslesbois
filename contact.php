@@ -87,13 +87,23 @@ if (!$valide) {
     retourContact('erreur-saisie');
 }
 
-// 5. Lecture des réglages (adresse de réception)
-$reglages = is_readable($fichierReglages) ? parse_ini_file($fichierReglages) : false;
+// 5. Lecture des réglages (adresse de réception).
+//    En cas de problème, la cause précise est notée dans les journaux d'erreurs de l'hébergement.
+if (!is_readable($fichierReglages)) {
+    error_log('Formulaire de contact : fichier de réglages introuvable ou illisible : ' . $fichierReglages);
+    retourContact('erreur-envoi');
+}
+// Le Bloc-notes de Windows ajoute parfois un caractère invisible (BOM) en tête de fichier : on le retire
+$texteReglages = preg_replace('/^\xEF\xBB\xBF/', '', (string) file_get_contents($fichierReglages));
+$reglages = parse_ini_string($texteReglages);
 $destinataire = is_array($reglages) && isset($reglages['destinataire']) ? trim($reglages['destinataire']) : '';
 $expediteur = is_array($reglages) && !empty($reglages['expediteur']) ? trim($reglages['expediteur']) : $expediteurParDefaut;
-if (filter_var($destinataire, FILTER_VALIDATE_EMAIL) === false
-    || filter_var($expediteur, FILTER_VALIDATE_EMAIL) === false) {
-    error_log('Formulaire de contact : fichier de réglages absent ou incorrect (' . $fichierReglages . ')');
+if (filter_var($destinataire, FILTER_VALIDATE_EMAIL) === false) {
+    error_log('Formulaire de contact : ligne « destinataire = "…" » absente ou adresse invalide dans ' . $fichierReglages);
+    retourContact('erreur-envoi');
+}
+if (filter_var($expediteur, FILTER_VALIDATE_EMAIL) === false) {
+    error_log('Formulaire de contact : adresse « expediteur » invalide dans ' . $fichierReglages);
     retourContact('erreur-envoi');
 }
 
@@ -123,7 +133,7 @@ $entetes = "From: \"Site javadanslesbois.org\" <$expediteur>\r\n"
 $envoye = mail($destinataire, $objet, $corps, $entetes, '-f' . $expediteur);
 
 if (!$envoye) {
-    error_log('Formulaire de contact : échec de la fonction mail()');
+    error_log('Formulaire de contact : échec de la fonction mail() (envoi d\'e-mails par les scripts désactivé ou bloqué chez OVH ?)');
     retourContact('erreur-envoi');
 }
 retourContact('envoye');
