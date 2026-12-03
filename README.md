@@ -187,8 +187,10 @@ dans la page, puis les deux fichiers image.
 
 ### Vidéos
 
-Les vidéos sont intégrées avec le code fourni par YouTube, Vimeo ou Dailymotion. Pour en ajouter une, copier un
-bloc `<div class="video">…</div>` existant dans `videos.html` et changer l'identifiant de la vidéo dans l'adresse.
+Les vidéos sont intégrées avec le code fourni par YouTube, Vimeo ou Dailymotion. Pour en ajouter une, copier
+dans `videos.html` un bloc `<div class="video">…</div>` existant **et** le lien `<p class="video-lien">…</p>`
+qui le suit, puis changer l'identifiant de la vidéo dans les deux adresses. Ce lien direct permet de voir la
+vidéo même si le lecteur intégré refuse de s'afficher.
 Les vidéos ne s'affichent pas quand la page est ouverte depuis l'ordinateur (double-clic) : c'est normal,
 elles fonctionnent une fois le site en ligne.
 

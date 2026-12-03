@@ -339,6 +339,12 @@ th {
     border: 0;
 }
 
+/* Lien direct sous chaque vidéo, utile si le lecteur intégré ne s'affiche pas */
+.video-lien {
+    margin: -1rem 0 1.5rem;
+    font-size: 0.9rem;
+}
+
 /* Lecteur audio */
 audio {
     width: 100%;
