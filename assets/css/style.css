@@ -1,0 +1,71 @@
+/* =====================================================================
+   Feuille de style du site javadanslesbois.org
+   ---------------------------------------------------------------------
+   Toute la mise en forme du site est dans ce fichier, utilisé par
+   toutes les pages. Une modification ici s'applique partout.
+
+   Organisation (dans cet ordre) :
+     1. Couleurs et polices (variables)   ← le plus souvent modifié
+     2. Bases (page, textes, liens, images)
+     3. En-tête et menu                   ← à écrire à l'étape 3
+     4. Contenu des pages                 ← à écrire à l'étape 3
+     5. Galeries photos                   ← à écrire à l'étape 4
+     6. Pied de page                      ← à écrire à l'étape 3
+     7. Adaptation aux petits écrans      ← à écrire à l'étape 3
+
+   Astuce : une « variable » (--nom) se définit une fois dans la
+   section 1 et s'utilise partout avec var(--nom). Changer la couleur
+   à un seul endroit la change sur tout le site.
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   1. Couleurs et polices
+   Valeurs provisoires, reprises de l'ancien site (fond beige #ddc296).
+   La charte graphique sera fixée à l'étape 3.
+   --------------------------------------------------------------------- */
+:root {
+    --couleur-fond: #ddc296;        /* beige de l'ancien site */
+    --couleur-texte: #2b2118;       /* brun très foncé, bien lisible sur le beige */
+    --couleur-lien: #6b2d0f;        /* brun-rouge */
+    --police-texte: Georgia, "Times New Roman", serif;
+    --largeur-max: 60rem;           /* largeur maximale du contenu (environ 960 pixels) */
+}
+
+
+/* ---------------------------------------------------------------------
+   2. Bases
+   --------------------------------------------------------------------- */
+
+/* Les largeurs indiquées incluent les marges intérieures et les bordures */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--couleur-fond);
+    color: var(--couleur-texte);
+    font-family: var(--police-texte);
+    font-size: 1.125rem;            /* 18 pixels : confortable à lire */
+    line-height: 1.6;
+}
+
+/* Zone centrale de la page, centrée et limitée en largeur */
+main {
+    max-width: var(--largeur-max);
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+a {
+    color: var(--couleur-lien);
+}
+
+/* Une image ne dépasse jamais la largeur de son conteneur (utile sur téléphone) */
+img {
+    max-width: 100%;
+    height: auto;
+}

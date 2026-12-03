@@ -1,0 +1,44 @@
+# Fichiers à ne JAMAIS mettre dans le dépôt Git
+# (une ligne = un motif ; « # » = commentaire)
+#
+# ATTENTION : le dépôt GitHub est PUBLIC (nécessaire au déploiement OVH).
+# Tout fichier commité est lisible par tout le monde, et le reste dans l'historique
+# même après suppression.
+
+# --- Documents de travail internes (restent sur l'ordinateur uniquement) ---
+# Ils décrivent l'ancien hébergement piraté et des informations personnelles.
+CONTEXTE.md
+docs/
+
+# --- Archives et exports de l'ancien site WordPress (piraté) ---
+# Ils restent sur l'ordinateur, hors du dépôt.
+archives*/
+*.sql
+*.sql.gz
+*.zip
+*.php
+wp-config*
+wp-content/
+wp-admin/
+wp-includes/
+
+# --- Secrets : identifiants, mots de passe, clés ---
+.env
+.env.*
+*.key
+*.pem
+identifiants*
+mots-de-passe*
+
+# --- Fichiers créés automatiquement par Windows, macOS et les éditeurs ---
+Thumbs.db
+desktop.ini
+.DS_Store
+*.tmp
+~$*
+.vscode/
+
+# --- Images brutes (avant optimisation) ---
+# Déposer les originaux ici pendant le tri ; seules les versions optimisées
+# vont dans assets/img/.
+originaux/

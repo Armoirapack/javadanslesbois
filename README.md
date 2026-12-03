@@ -1,1 +1,199 @@
-# javadanslesbois
+# javadanslesbois.org
+
+Site de l'**association Gwallspered** (Bégard), organisatrice du festival **Java dans les Bois** de 1998 à 2025.
+
+C'est un site **statique** : de simples fichiers HTML (le contenu) et CSS (la mise en forme), sans base de
+données, sans PHP et sans outil de construction. Il suffit d'un éditeur de texte pour le modifier, et d'un
+navigateur pour le tester.
+
+Ce choix est volontaire : l'ancien site WordPress (gwallspered.org) a été piraté. Un site statique n'a presque
+rien à pirater et ne demande aucune mise à jour de sécurité.
+
+---
+
+## Sommaire
+
+1. [Organisation des fichiers](#1-organisation-des-fichiers)
+2. [Règles à respecter](#2-règles-à-respecter)
+3. [Modifier le texte d'une page](#3-modifier-le-texte-dune-page)
+4. [Ajouter une page](#4-ajouter-une-page)
+5. [Modifier le menu ou le pied de page](#5-modifier-le-menu-ou-le-pied-de-page)
+6. [Ajouter une image](#6-ajouter-une-image)
+7. [Tester sur son ordinateur](#7-tester-sur-son-ordinateur)
+8. [Enregistrer les modifications avec Git](#8-enregistrer-les-modifications-avec-git)
+9. [Publier sur l'hébergement OVH](#9-publier-sur-lhébergement-ovh)
+
+---
+
+## 1. Organisation des fichiers
+
+```
+javadanslesbois/
+├── index.html          page d'accueil
+├── *.html              les autres pages, toutes au même niveau que index.html
+├── assets/
+│   ├── css/style.css   toute la mise en forme du site, commentée
+│   ├── js/             scripts JavaScript (le moins possible)
+│   └── img/            images optimisées pour le web
+├── .htaccess           réglages du serveur web (sécurité)
+├── .gitignore          fichiers que Git doit ignorer
+└── README.md           ce mode d'emploi
+```
+
+Le dépôt GitHub est **public** : c'est nécessaire au déploiement sur OVH. N'importe qui peut lire ce qui y est
+envoyé, et l'historique Git garde tout, même ce qu'on supprime ensuite. Les documents de travail internes
+(`CONTEXTE.md`, dossier `docs/`) restent donc **uniquement sur l'ordinateur du mainteneur** : ils sont listés
+dans `.gitignore` et ne sont jamais envoyés sur GitHub.
+
+**Pourquoi toutes les pages à la racine ?** Pour que le menu soit exactement le même dans chaque page : un lien
+`histoire.html` fonctionne alors depuis n'importe quelle page (voir section 5).
+
+Les fichiers `README.md` et `.gitignore` ne font pas partie du site. Comme le déploiement copie tout le dépôt
+sur le serveur, le fichier `.htaccess` en bloque l'accès aux visiteurs (ainsi qu'au dossier `.git/`).
+
+---
+
+## 2. Règles à respecter
+
+- **Aucun fichier PHP**, aucun code de l'ancien site WordPress. Seuls des textes et des images vérifiés
+  peuvent être repris, à la main.
+- **Aucun mot de passe, identifiant ou clé** dans le dépôt : il peut devenir public.
+- **Aucune donnée personnelle** (adresses, téléphones, listes de bénévoles) sans l'accord des personnes concernées.
+- **Noms de fichiers** : minuscules, sans accents ni espaces, mots séparés par des tirets.
+  Exemple : `fete-de-la-musique-2015.html`, `affiche-2013.jpg`.
+- **Encodage** : UTF-8 (c'est le réglage par défaut de VS Code, visible en bas à droite de la fenêtre).
+
+---
+
+## 3. Modifier le texte d'une page
+
+1. Ouvrir le dossier du dépôt dans VS Code (*Fichier > Ouvrir le dossier…*).
+2. Ouvrir la page voulue, par exemple `histoire.html`.
+3. Modifier le texte **entre les balises**, sans toucher aux balises elles-mêmes. Rappel des balises courantes :
+
+   | Balise | Rôle |
+   |---|---|
+   | `<h1>…</h1>` | titre principal de la page (un seul par page) |
+   | `<h2>…</h2>` | sous-titre |
+   | `<p>…</p>` | paragraphe |
+   | `<a href="adresse">texte</a>` | lien |
+   | `<ul><li>…</li></ul>` | liste à puces |
+   | `<strong>…</strong>` | texte en gras |
+
+4. Enregistrer (Ctrl+S), puis vérifier dans le navigateur (section 7).
+
+Les lignes entre `<!--` et `-->` sont des **commentaires** : invisibles sur le site, elles expliquent le code.
+
+---
+
+## 4. Ajouter une page
+
+1. Copier une page existante qui ressemble à celle voulue, et la renommer (règles de nommage en section 2).
+2. Dans la nouvelle page, modifier :
+   - le `<title>` (titre affiché dans l'onglet du navigateur et dans les moteurs de recherche) ;
+   - la `<meta name="description">` (résumé d'une phrase pour les moteurs de recherche) ;
+   - le contenu, entre `<main>` et `</main>`.
+3. Si la page doit apparaître dans le menu, l'y ajouter **dans toutes les pages** (section 5).
+
+---
+
+## 5. Modifier le menu ou le pied de page
+
+Le menu et le pied de page sont **recopiés à l'identique dans chaque page**. Ils sont encadrés par des
+commentaires repères :
+
+```html
+<!-- DÉBUT MENU (identique dans toutes les pages) -->
+…
+<!-- FIN MENU -->
+```
+
+Pour les modifier partout d'un coup, utiliser la recherche dans tous les fichiers de VS Code :
+
+1. Ouvrir le panneau **Rechercher/remplacer dans les fichiers** : **Ctrl+Maj+H**.
+2. Dans « Rechercher », coller la ligne exacte à changer.
+   Exemple : `<li><a href="tarifs.html">Tarifs</a></li>`
+3. Dans « Remplacer », écrire la nouvelle version.
+   Pour **ajouter** une entrée après celle-ci, écrire la ligne d'origine, puis **Ctrl+Entrée** (retour à la
+   ligne), puis la nouvelle ligne.
+4. Dans « fichiers à inclure », écrire `*.html`.
+5. Vérifier la liste des résultats : le nombre d'occurrences doit être égal au nombre de pages.
+6. Cliquer sur l'icône **Remplacer tout** (à droite du champ « Remplacer »).
+7. Vérifier quelques pages dans le navigateur.
+
+En cas d'erreur : *Modifier > Annuler* (Ctrl+Z) dans chaque fichier, ou revenir en arrière avec Git (section 8).
+
+---
+
+## 6. Ajouter une image
+
+1. **Préparer l'image** avant de la mettre sur le site :
+   - largeur maximale **1600 pixels** (800 pixels suffisent pour une image dans le texte) ;
+   - format **JPEG** pour les photos, **PNG** pour les logos et dessins à aplats de couleur ;
+   - poids visé : **moins de 300 Ko**.
+
+   Outil gratuit dans le navigateur, sans installation : <https://squoosh.app> (redimensionner, puis
+   compresser en qualité 75-80 %). Garder les originaux à part (dossier `originaux/`, ignoré par Git).
+2. Renommer le fichier (règles de la section 2), puis le placer dans `assets/img/`.
+3. L'insérer dans la page :
+
+   ```html
+   <img src="assets/img/affiche-2013.jpg" alt="Affiche de la Java dans les Bois 2013" width="800" height="1130">
+   ```
+
+   - `alt` : description de l'image, lue aux personnes aveugles et affichée si l'image ne charge pas.
+     Obligatoire. Pour une image purement décorative : `alt=""`.
+   - `width` et `height` : dimensions réelles en pixels (visibles dans les propriétés du fichier sous Windows).
+     Elles évitent que la page « saute » pendant le chargement.
+
+---
+
+## 7. Tester sur son ordinateur
+
+- **Double-cliquer** sur `index.html` : la page s'ouvre dans le navigateur. Après chaque modification,
+  enregistrer dans VS Code puis actualiser le navigateur (F5).
+- **Vérifier l'affichage sur téléphone** : dans le navigateur, **F12** puis **Ctrl+Maj+M**, et choisir
+  un modèle de téléphone en haut de l'écran.
+- **Vérifier les liens** : cliquer sur chaque lien modifié.
+
+---
+
+## 8. Enregistrer les modifications avec Git
+
+Git garde l'historique de toutes les versions du site. On peut toujours revenir en arrière.
+
+Dans le terminal de VS Code (*Terminal > Nouveau terminal*) :
+
+```
+git status                      # quels fichiers ont changé ?
+git diff                        # quelles lignes ont changé ? (touche q pour quitter)
+git add .                       # préparer tous les changements
+git commit -m "Ajout de la page Fête de la musique 2015"
+git push                        # envoyer vers GitHub
+```
+
+Écrire des messages de commit clairs, en français, qui disent **ce qui a changé**.
+
+Pour revenir sur un fichier modifié mais pas encore commité : `git restore nom-du-fichier.html`.
+
+VS Code permet aussi de tout faire à la souris : icône **Contrôle de code source** dans la barre de gauche
+(Ctrl+Maj+G).
+
+---
+
+## 9. Publier sur l'hébergement OVH
+
+Le site est publié par l'**intégration Git d'OVH** : l'hébergement récupère le contenu du dépôt GitHub
+dans le dossier `www/`.
+
+1. Envoyer les modifications sur GitHub (`git push`, section 8).
+2. Dans l'espace client OVH, lancer le **déploiement** Git de l'hébergement
+   (chemin exact des menus à noter ici à l'étape de déploiement).
+3. Vérifier le site en ligne (actualiser avec Ctrl+F5 pour ignorer le cache du navigateur).
+
+> Section à compléter à l'étape de déploiement : chemin exact des menus OVH, branche déployée,
+> déploiement automatique ou manuel, HTTPS.
+
+Tout le dépôt est copié sur le serveur, d'où le rôle du fichier `.htaccess` (section 1).
+
+Les identifiants OVH et FTP ne doivent jamais être écrits dans ce dépôt.
