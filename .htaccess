@@ -11,5 +11,10 @@ Options -Indexes
     Require all denied
 </FilesMatch>
 
+# Le modèle de page (modele.html) sert à créer les pages, ce n'est pas une page du site
+<Files "modele.html">
+    Require all denied
+</Files>
+
 # Faire comme si les dossiers internes n'existaient pas (erreur 404 « page introuvable »)
 RedirectMatch 404 ^/(\.git|docs)(/|$)

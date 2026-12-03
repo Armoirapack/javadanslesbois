@@ -1,23 +1,111 @@
 <!DOCTYPE html>
-<!--
-    Page d'accueil provisoire de javadanslesbois.org.
-    Elle sera remplacée par la vraie page d'accueil à l'étape 3 (gabarit commun),
-    avec le menu et le pied de page.
--->
 <html lang="fr">
 <head>
     <meta charset="utf-8">
-    <!-- Adapte la page à la largeur de l'écran (téléphone, tablette) -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Java dans les Bois – Association Gwallspered</title>
-    <meta name="description" content="Site de l'association Gwallspered de Bégard, organisatrice du festival Java dans les Bois.">
+    <meta name="description" content="Mémoire de l'association Gwallspered de Bégard et du festival Java dans les Bois (1998-2015) : histoire, photos, affiches, vidéos.">
     <link rel="stylesheet" href="assets/css/style.css">
+    <script src="assets/js/menu.js" defer></script>
 </head>
 <body>
-    <main>
-        <h1>Java dans les Bois</h1>
-        <p>Le site de l'association Gwallspered (Bégard) est en cours de reconstruction.</p>
-        <p>Merci de votre patience, et à bientôt dans les bois&nbsp;!</p>
-    </main>
+
+<!-- DÉBUT EN-TÊTE ET MENU (identique dans toutes les pages) -->
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+    <a class="entete-marque" href="index.html">
+        <img src="assets/img/logo-gwallspered.png" alt="" width="120" height="117">
+        <span class="entete-titre">Java dans les Bois</span>
+        <span class="entete-soustitre">Association Gwallspered · Bégard · 1995-2025</span>
+    </a>
+    <nav class="menu" aria-label="Menu principal">
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="association.html">L'association</a></li>
+            <li><a href="java.html">La Java</a>
+                <ul>
+                    <li><a href="programmation-2015.html">Programmation 2015</a></li>
+                    <li><a href="lieu.html">C'est où ?</a></li>
+                    <li><a href="partenaires.html">Partenaires</a></li>
+                </ul>
+            </li>
+            <li><a href="mediatheque.html">Médiathèque</a>
+                <ul>
+                    <li><a href="photos.html">Photos</a></li>
+                    <li><a href="visuels.html">Affiches et visuels</a></li>
+                    <li><a href="videos.html">Vidéos</a></li>
+                    <li><a href="audio.html">Audio</a></li>
+                </ul>
+            </li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+<!-- FIN EN-TÊTE ET MENU -->
+
+<!-- DÉBUT CONTENU (propre à chaque page) -->
+<main id="contenu">
+
+    <h1>Bienvenue dans les bois&nbsp;!</h1>
+
+    <p class="chapo">De 1995 à 2025, l'association <strong>Gwallspered</strong> a fait vivre Bégard au rythme
+        des concerts, des fest-noz et des spectacles. Son grand rendez-vous&nbsp;: la <strong>Java dans les Bois</strong>,
+        festival organisé dans la clairière du bois de Guerun, dix éditions de 1998 à 2015.</p>
+
+    <p>En mai 2024, un concert «&nbsp;Clap de fin&nbsp;» à la MJC de Bégard a refermé cette belle aventure collective.
+        Ce site en garde la mémoire&nbsp;: l'histoire de l'association, les programmations, les photos, les affiches
+        et les vidéos de trente années de fête.</p>
+
+    <figure>
+        <img src="assets/img/divers/clairiere-de-guerun.jpg" alt="La clairière du bois de Guerun, à Bégard, un jour sans festival" width="877" height="250" loading="lazy">
+        <figcaption>La clairière du bois de Guerun, au calme, avant l'arrivée des lutins.</figcaption>
+    </figure>
+
+    <h2>À découvrir</h2>
+    <ul class="cartes">
+        <li>
+            <a href="association.html">
+                <img src="assets/img/soirees/2024-clap-de-fin.jpg" alt="" width="895" height="642" loading="lazy">
+                <span class="carte-titre">L'association</span>
+                <span class="carte-texte">Trente ans d'histoire et les dernières soirées, jusqu'en 2025.</span>
+            </a>
+        </li>
+        <li>
+            <a href="java.html">
+                <img src="assets/img/java-2015/cochon-volant-2015.jpg" alt="" width="540" height="540" loading="lazy">
+                <span class="carte-titre">La Java dans les Bois</span>
+                <span class="carte-texte">Le festival, ses dix éditions et ses affiches.</span>
+            </a>
+        </li>
+        <li>
+            <a href="photos.html">
+                <img src="assets/img/photos/2011/vignettes/dscf0131.jpg" alt="" width="480" height="270" loading="lazy">
+                <span class="carte-titre">Photos</span>
+                <span class="carte-texte">Les galeries photos, de 2001 à 2015.</span>
+            </a>
+        </li>
+        <li>
+            <a href="videos.html">
+                <img src="assets/img/divers/kid-java.jpg" alt="" width="700" height="498" loading="lazy">
+                <span class="carte-titre">Vidéos</span>
+                <span class="carte-texte">Reportages et films du festival, de 1998 à 2013.</span>
+            </a>
+        </li>
+    </ul>
+
+</main>
+<!-- FIN CONTENU -->
+
+<!-- DÉBUT PIED DE PAGE (identique dans toutes les pages) -->
+<footer class="pied">
+    <p><strong>Association Gwallspered</strong>, Bégard (Côtes-d'Armor).<br>
+        Concerts, fest-noz et festival Java dans les Bois, de 1995 à 2025.</p>
+    <ul class="pied-liens">
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+    </ul>
+</footer>
+<!-- FIN PIED DE PAGE -->
+
 </body>
 </html>

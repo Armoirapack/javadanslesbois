@@ -31,9 +31,10 @@ rien à pirater et ne demande aucune mise à jour de sécurité.
 javadanslesbois/
 ├── index.html          page d'accueil
 ├── *.html              les autres pages, toutes au même niveau que index.html
+├── modele.html         modèle à copier pour créer une page (pas une page du site)
 ├── assets/
 │   ├── css/style.css   toute la mise en forme du site, commentée
-│   ├── js/             scripts JavaScript (le moins possible)
+│   ├── js/menu.js      seul script : met en évidence la page en cours dans le menu (facultatif)
 │   └── img/            images optimisées pour le web
 ├── .htaccess           réglages du serveur web (sécurité)
 ├── .gitignore          fichiers que Git doit ignorer
@@ -88,12 +89,19 @@ Les lignes entre `<!--` et `-->` sont des **commentaires** : invisibles sur le s
 
 ## 4. Ajouter une page
 
-1. Copier une page existante qui ressemble à celle voulue, et la renommer (règles de nommage en section 2).
+1. Copier `modele.html` (ou une page existante qui ressemble à celle voulue) et la renommer
+   (règles de nommage en section 2).
 2. Dans la nouvelle page, modifier :
    - le `<title>` (titre affiché dans l'onglet du navigateur et dans les moteurs de recherche) ;
    - la `<meta name="description">` (résumé d'une phrase pour les moteurs de recherche) ;
-   - le contenu, entre `<main>` et `</main>`.
-3. Si la page doit apparaître dans le menu, l'y ajouter **dans toutes les pages** (section 5).
+   - le contenu, entre `<main id="contenu">` et `</main>`.
+   `modele.html` montre tous les éléments disponibles : titres, paragraphe d'introduction (`class="chapo"`),
+   listes, image avec légende, cartes vers des sous-pages (`class="cartes"`).
+3. Ne **pas** toucher aux blocs « EN-TÊTE ET MENU » et « PIED DE PAGE ».
+4. Si la page doit apparaître dans le menu, l'y ajouter **dans toutes les pages** (section 5), y compris
+   dans `modele.html`.
+5. Si c'est une sous-page (sous-menu), l'ajouter aussi aux cartes de la page de sa rubrique : sur téléphone,
+   les sous-menus ne s'affichent pas, et les cartes sont le seul chemin vers la sous-page.
 
 ---
 
@@ -103,10 +111,17 @@ Le menu et le pied de page sont **recopiés à l'identique dans chaque page**. I
 commentaires repères :
 
 ```html
-<!-- DÉBUT MENU (identique dans toutes les pages) -->
+<!-- DÉBUT EN-TÊTE ET MENU (identique dans toutes les pages) -->
 …
-<!-- FIN MENU -->
+<!-- FIN EN-TÊTE ET MENU -->
+
+<!-- DÉBUT PIED DE PAGE (identique dans toutes les pages) -->
+…
+<!-- FIN PIED DE PAGE -->
 ```
+
+Une entrée de menu est une ligne `<li><a href="fichier.html">Texte</a></li>`. Un sous-menu est une liste
+`<ul>…</ul>` placée à l'intérieur du `<li>` de sa rubrique (voir `modele.html`).
 
 Pour les modifier partout d'un coup, utiliser la recherche dans tous les fichiers de VS Code :
 
@@ -117,7 +132,8 @@ Pour les modifier partout d'un coup, utiliser la recherche dans tous les fichier
    Pour **ajouter** une entrée après celle-ci, écrire la ligne d'origine, puis **Ctrl+Entrée** (retour à la
    ligne), puis la nouvelle ligne.
 4. Dans « fichiers à inclure », écrire `*.html`.
-5. Vérifier la liste des résultats : le nombre d'occurrences doit être égal au nombre de pages.
+5. Vérifier la liste des résultats : le nombre d'occurrences doit être égal au nombre de pages
+   (`modele.html` compris).
 6. Cliquer sur l'icône **Remplacer tout** (à droite du champ « Remplacer »).
 7. Vérifier quelques pages dans le navigateur.
 
@@ -145,6 +161,36 @@ En cas d'erreur : *Modifier > Annuler* (Ctrl+Z) dans chaque fichier, ou revenir 
      Obligatoire. Pour une image purement décorative : `alt=""`.
    - `width` et `height` : dimensions réelles en pixels (visibles dans les propriétés du fichier sous Windows).
      Elles évitent que la page « saute » pendant le chargement.
+
+### Ajouter une photo à une galerie (pages `photos-AAAA.html`, `visuels.html`)
+
+Chaque photo de galerie existe en **deux tailles** :
+
+| Version | Dossier | Taille |
+|---|---|---|
+| Grande (ouverte au clic) | `assets/img/photos/2011/` | 1280 pixels au plus (côté le plus long) |
+| Vignette (affichée dans la grille) | `assets/img/photos/2011/vignettes/` | 480 pixels au plus |
+
+1. Préparer les deux versions avec <https://squoosh.app>, **sous le même nom de fichier**.
+2. Les placer dans les deux dossiers ci-dessus.
+3. Dans la page de la galerie, copier une ligne `<li>…</li>` de la liste `<ul class="galerie">` et l'adapter :
+
+   ```html
+   <li><a href="assets/img/photos/2011/ma-photo.jpg"><img src="assets/img/photos/2011/vignettes/ma-photo.jpg" alt="Java dans les Bois 2011, la grande scène" width="480" height="320" loading="lazy"></a></li>
+   ```
+
+   `width` et `height` sont ceux de la **vignette**. `loading="lazy"` : la vignette n'est chargée que quand
+   on fait défiler la page jusqu'à elle.
+
+Pour **retirer** une photo (par exemple à la demande d'une personne qui y figure) : supprimer sa ligne `<li>`
+dans la page, puis les deux fichiers image.
+
+### Vidéos
+
+Les vidéos sont intégrées avec le code fourni par YouTube, Vimeo ou Dailymotion. Pour en ajouter une, copier un
+bloc `<div class="video">…</div>` existant dans `videos.html` et changer l'identifiant de la vidéo dans l'adresse.
+Les vidéos ne s'affichent pas quand la page est ouverte depuis l'ordinateur (double-clic) : c'est normal,
+elles fonctionnent une fois le site en ligne.
 
 ---
 

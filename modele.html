@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<!--
+    =====================================================================
+    MODÈLE DE PAGE : à copier pour créer une nouvelle page du site.
+    =====================================================================
+    Mode d'emploi (voir aussi README.md, section 4) :
+      1. Copier ce fichier et le renommer (ex. : histoire.html).
+      2. Modifier <title> et <meta name="description"> ci-dessous.
+      3. Remplacer le contenu entre <main> et </main>.
+      4. NE PAS modifier les blocs « EN-TÊTE ET MENU » et « PIED DE PAGE » :
+         ils doivent rester identiques dans toutes les pages (README, section 5).
+      5. Supprimer ce commentaire d'explication dans la nouvelle page.
+    Ce fichier n'est pas une page du site : le serveur en interdit l'accès (.htaccess).
+-->
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- À MODIFIER : titre de l'onglet, sous la forme « Titre de la page – Java dans les Bois » -->
+    <title>Titre de la page – Java dans les Bois</title>
+    <!-- À MODIFIER : une phrase qui résume la page (affichée par les moteurs de recherche) -->
+    <meta name="description" content="Résumé de la page en une phrase.">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Script facultatif : met en évidence la page en cours dans le menu -->
+    <script src="assets/js/menu.js" defer></script>
+</head>
+<body>
+
+<!-- DÉBUT EN-TÊTE ET MENU (identique dans toutes les pages) -->
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+    <a class="entete-marque" href="index.html">
+        <img src="assets/img/logo-gwallspered.png" alt="" width="120" height="117">
+        <span class="entete-titre">Java dans les Bois</span>
+        <span class="entete-soustitre">Association Gwallspered · Bégard · 1995-2025</span>
+    </a>
+    <nav class="menu" aria-label="Menu principal">
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="association.html">L'association</a></li>
+            <li><a href="java.html">La Java</a>
+                <ul>
+                    <li><a href="programmation-2015.html">Programmation 2015</a></li>
+                    <li><a href="lieu.html">C'est où ?</a></li>
+                    <li><a href="partenaires.html">Partenaires</a></li>
+                </ul>
+            </li>
+            <li><a href="mediatheque.html">Médiathèque</a>
+                <ul>
+                    <li><a href="photos.html">Photos</a></li>
+                    <li><a href="visuels.html">Affiches et visuels</a></li>
+                    <li><a href="videos.html">Vidéos</a></li>
+                    <li><a href="audio.html">Audio</a></li>
+                </ul>
+            </li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+<!-- FIN EN-TÊTE ET MENU -->
+
+<!-- DÉBUT CONTENU (propre à chaque page) -->
+<main id="contenu">
+
+    <h1>Titre de la page</h1>
+
+    <p class="chapo">Paragraphe d'introduction, un peu plus grand que le reste du texte.
+        À supprimer si la page n'en a pas besoin.</p>
+
+    <h2>Un sous-titre</h2>
+    <p>Un paragraphe de texte ordinaire, avec <a href="index.html">un lien</a>
+        et un mot <strong>en gras</strong>.</p>
+
+    <ul>
+        <li>Une liste à puces,</li>
+        <li>avec plusieurs éléments.</li>
+    </ul>
+
+    <!-- Image avec légende -->
+    <figure>
+        <img src="assets/img/logo-gwallspered.png" alt="Le lutin, emblème de l'association Gwallspered"
+             width="240" height="233">
+        <figcaption>Légende de l'image.</figcaption>
+    </figure>
+
+    <!-- Liste de sous-pages, sous forme de cartes : à utiliser dans les pages de rubrique
+         (La Java, Médiathèque) pour mener aux sous-pages. Elle remplace les sous-menus
+         sur téléphone, qui n'affiche que les rubriques. -->
+    <h2>Dans cette rubrique</h2>
+    <ul class="cartes">
+        <li>
+            <a href="photos.html">
+                <span class="carte-titre">Photos</span>
+                <span class="carte-texte">Les photos des éditions de 2001 à 2015.</span>
+            </a>
+        </li>
+        <li>
+            <a href="videos.html">
+                <span class="carte-titre">Vidéos</span>
+                <span class="carte-texte">Reportages et extraits de concerts.</span>
+            </a>
+        </li>
+    </ul>
+
+</main>
+<!-- FIN CONTENU -->
+
+<!-- DÉBUT PIED DE PAGE (identique dans toutes les pages) -->
+<footer class="pied">
+    <p><strong>Association Gwallspered</strong>, Bégard (Côtes-d'Armor).<br>
+        Concerts, fest-noz et festival Java dans les Bois, de 1995 à 2025.</p>
+    <ul class="pied-liens">
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+    </ul>
+</footer>
+<!-- FIN PIED DE PAGE -->
+
+</body>
+</html>
