@@ -210,9 +210,8 @@ dans la page, puis les deux fichiers image.
 
 ### Vidéos
 
-Deux sortes de vidéos coexistent dans `videos.html` :
-
-**Vidéos hébergées sur le site** (fichiers MP4, sans service extérieur). Elles sont trop lourdes pour GitHub
+Toutes les vidéos de `videos.html` sont **hébergées sur le site** (fichiers MP4) : aucune ne dépend de
+YouTube, Vimeo ou Dailymotion, qui peuvent supprimer une vidéo ou changer leurs règles. Elles sont trop lourdes pour GitHub
 (100 Mo maximum par fichier) : le dossier `assets/video/` est ignoré par Git et les fichiers sont envoyés
 **par FTP**, directement dans `www/assets/video/` sur le serveur. Ils ne sont donc **pas** dans le dépôt :
 en garder une copie de sauvegarde ailleurs. Pour en ajouter une :
@@ -229,11 +228,18 @@ en garder une copie de sauvegarde ailleurs. Pour en ajouter une :
 
 `preload="none"` : la vidéo n'est téléchargée que si le visiteur clique sur lecture.
 
-**Vidéos intégrées depuis YouTube, Vimeo ou Dailymotion.** Pour en ajouter une, copier un bloc
-`<div class="video"><iframe …></div>` existant **et** le lien `<p class="video-lien">…</p>` qui le suit, puis
-changer l'identifiant de la vidéo dans les deux adresses. Ce lien direct permet de voir la vidéo même si le
-lecteur intégré refuse de s'afficher. Ces vidéos ne s'affichent pas quand la page est ouverte depuis
-l'ordinateur (double-clic) : c'est normal, elles fonctionnent une fois le site en ligne.
+**Récupérer une vidéo publiée sur YouTube, Vimeo ou Dailymotion** (pour l'héberger ici) : avec l'outil
+gratuit yt-dlp (installation : `winget install yt-dlp.yt-dlp`, et FFmpeg : `winget install Gyan.FFmpeg`).
+
+    yt-dlp -f "bv*[ext=mp4]+ba/b[ext=mp4]/bv*+ba/b" --merge-output-format mp4 -o "java-dans-les-bois-AAAA.%(ext)s" ADRESSE
+
+Pour Vimeo, utiliser l'adresse du lecteur `https://player.vimeo.com/video/NUMÉRO` (la page normale
+`vimeo.com/NUMÉRO` exige d'être connecté) et ajouter `--referer "https://javadanslesbois.org/"`.
+
+**Clips YouTube des artistes** (`programmation-2015.html`) : ces vidéos appartiennent aux artistes, elles
+restent donc intégrées depuis YouTube. Chacune est un bloc `<div class="video"><iframe …></div>` suivi d'un
+lien `<p class="video-lien">…</p>` vers la même vidéo (utile si le lecteur intégré ne s'affiche pas). Ces
+lecteurs ne s'affichent pas quand la page est ouverte depuis l'ordinateur (double-clic) : c'est normal.
 
 ---
 
