@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!--
+    Page « introuvable » (erreur 404) : affichée par le serveur quand une adresse
+    n'existe pas sur le site (réglage ErrorDocument dans .htaccess).
+    Particularité : la ligne <base href="/"> ci-dessous. Cette page peut s'afficher
+    à n'importe quelle adresse (ex. /ancien/dossier/page.php) ; <base> fait partir
+    tous les liens et images de la racine du site, pour que le menu et la mise en
+    forme fonctionnent quand même. Ne pas la supprimer.
+-->
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <base href="/">
+    <title>Page introuvable – Java dans les Bois</title>
+    <!-- Les moteurs de recherche ne doivent pas répertorier cette page -->
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="apple-touch-icon" href="assets/img/icone-180.png">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="assets/js/menu.js" defer></script>
+</head>
+<body>
+
+<!-- DÉBUT EN-TÊTE ET MENU (identique dans toutes les pages) -->
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+    <a class="entete-marque" href="index.html">
+        <img src="assets/img/logo-gwallspered.png" alt="" width="120" height="117">
+        <span class="entete-titre">Java dans les Bois</span>
+        <span class="entete-soustitre">Association Gwallspered · Bégard · depuis 1995</span>
+    </a>
+    <nav class="menu" aria-label="Menu principal">
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="association.html">L'association</a></li>
+            <li><a href="java.html">La Java</a>
+                <ul>
+                    <li><a href="programmation-2015.html">Programmation 2015</a></li>
+                    <li><a href="lieu.html">C'est où ?</a></li>
+                    <li><a href="partenaires.html">Partenaires</a></li>
+                </ul>
+            </li>
+            <li><a href="mediatheque.html">Médiathèque</a>
+                <ul>
+                    <li><a href="photos.html">Photos</a></li>
+                    <li><a href="visuels.html">Affiches et visuels</a></li>
+                    <li><a href="videos.html">Vidéos</a></li>
+                    <li><a href="audio.html">Audio</a></li>
+                </ul>
+            </li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+<!-- FIN EN-TÊTE ET MENU -->
+
+<!-- DÉBUT CONTENU (propre à chaque page) -->
+<main id="contenu">
+
+    <h1>Page introuvable</h1>
+
+    <p class="chapo">La page demandée n'existe pas, ou plus.</p>
+
+    <p>Le site a été entièrement refait&nbsp;: les adresses de l'ancien site ne fonctionnent plus. Vous trouverez
+        sans doute ce que vous cherchez à partir de l'une de ces pages&nbsp;:</p>
+
+    <ul class="cartes">
+        <li><a href="index.html"><span class="carte-titre">Accueil</span>
+            <span class="carte-texte">La Java dans les Bois et l'association Gwallspered.</span></a></li>
+        <li><a href="photos.html"><span class="carte-titre">Photos</span>
+            <span class="carte-texte">Les photos des festivals, de 2001 à 2015.</span></a></li>
+        <li><a href="videos.html"><span class="carte-titre">Vidéos</span>
+            <span class="carte-texte">Concerts et reportages.</span></a></li>
+        <li><a href="contact.html"><span class="carte-titre">Contact</span>
+            <span class="carte-texte">Une question&nbsp;? Écrivez-nous.</span></a></li>
+    </ul>
+
+</main>
+<!-- FIN CONTENU -->
+
+<!-- DÉBUT PIED DE PAGE (identique dans toutes les pages) -->
+<footer class="pied">
+    <p><strong>Association Gwallspered</strong>, Bégard (Côtes-d'Armor).<br>
+        Concerts, fest-noz et festival Java dans les Bois, de 1995 à 2024.</p>
+    <ul class="pied-liens">
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+    </ul>
+</footer>
+<!-- FIN PIED DE PAGE -->
+
+</body>
+</html>

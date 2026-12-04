@@ -1,0 +1,6 @@
+# Consignes pour les robots des moteurs de recherche (Google, Bing…).
+# Tout le site peut être exploré. Le plan du site liste toutes les pages.
+User-agent: *
+Allow: /
+
+Sitemap: https://javadanslesbois.org/sitemap.xml

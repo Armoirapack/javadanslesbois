@@ -5,8 +5,11 @@
     =====================================================================
     Mode d'emploi (voir aussi README.md, section 4) :
       1. Copier ce fichier et le renommer (ex. : histoire.html).
-      2. Modifier <title> et <meta name="description"> ci-dessous.
+      2. Modifier <title> et <meta name="description"> ci-dessous, puis les recopier
+         dans og:title et og:description ; mettre le nom du fichier dans les deux
+         adresses « canonical » et « og:url » (ex. : .../histoire.html).
       3. Remplacer le contenu entre <main> et </main>.
+      3 bis. Ajouter la page au plan du site, sitemap.xml (README, section 4).
       4. NE PAS modifier les blocs « EN-TÊTE ET MENU » et « PIED DE PAGE » :
          ils doivent rester identiques dans toutes les pages (README, section 5).
       5. Supprimer ce commentaire d'explication dans la nouvelle page.
@@ -21,6 +24,24 @@
     <title>Titre de la page – Java dans les Bois</title>
     <!-- À MODIFIER : une phrase qui résume la page (affichée par les moteurs de recherche) -->
     <meta name="description" content="Résumé de la page en une phrase.">
+    <!-- À MODIFIER : adresse officielle de la page (ici et dans og:url ci-dessous) -->
+    <link rel="canonical" href="https://javadanslesbois.org/nom-de-la-page.html">
+    <!-- Icône de l'onglet du navigateur et de l'écran d'accueil des téléphones -->
+    <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="apple-touch-icon" href="assets/img/icone-180.png">
+    <!-- Aperçu affiché quand la page est partagée (Facebook, WhatsApp, Signal…) :
+         og:title et og:description reprennent le titre et la description ci-dessus. -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Java dans les Bois">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:url" content="https://javadanslesbois.org/nom-de-la-page.html">
+    <meta property="og:title" content="Titre de la page – Java dans les Bois">
+    <meta property="og:description" content="Résumé de la page en une phrase.">
+    <meta property="og:image" content="https://javadanslesbois.org/assets/img/apercu-partage.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Bandeau de la Java dans les Bois : un chapiteau rayé dans les bois">
+    <meta name="twitter:card" content="summary_large_image">
 
     <link rel="stylesheet" href="assets/css/style.css">
     <!-- Script facultatif : met en évidence la page en cours dans le menu -->
@@ -34,7 +55,7 @@
     <a class="entete-marque" href="index.html">
         <img src="assets/img/logo-gwallspered.png" alt="" width="120" height="117">
         <span class="entete-titre">Java dans les Bois</span>
-        <span class="entete-soustitre">Association Gwallspered · Bégard · 1995-2025</span>
+        <span class="entete-soustitre">Association Gwallspered · Bégard · depuis 1995</span>
     </a>
     <nav class="menu" aria-label="Menu principal">
         <ul>
@@ -110,7 +131,7 @@
 <!-- DÉBUT PIED DE PAGE (identique dans toutes les pages) -->
 <footer class="pied">
     <p><strong>Association Gwallspered</strong>, Bégard (Côtes-d'Armor).<br>
-        Concerts, fest-noz et festival Java dans les Bois, de 1995 à 2025.</p>
+        Concerts, fest-noz et festival Java dans les Bois, de 1995 à 2024.</p>
     <ul class="pied-liens">
         <li><a href="contact.html">Contact</a></li>
         <li><a href="mentions-legales.html">Mentions légales</a></li>

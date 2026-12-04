@@ -37,6 +37,9 @@ RewriteRule ^(.*)$ https://javadanslesbois.org/$1 [R=301,L]
     Require all granted
 </Files>
 
+# Page affichée quand une adresse n'existe pas (erreur 404 « page introuvable »)
+ErrorDocument 404 /404.html
+
 # Ne pas annoncer la version de PHP aux visiteurs (en-tête « X-Powered-By: PHP/… »
 # ajouté aux réponses de contact.php) : inutile, et c'est un indice pour les robots d'attaque.
 <IfModule mod_headers.c>

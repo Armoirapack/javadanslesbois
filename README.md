@@ -1,6 +1,7 @@
 # javadanslesbois.org
 
-Site de l'**association Gwallspered** (Bégard), organisatrice du festival **Java dans les Bois** de 1998 à 2025.
+Site de l'**association Gwallspered** (Bégard, active de 1995 à 2024, aujourd'hui en sommeil), organisatrice du
+festival **Java dans les Bois** de 1998 à 2015.
 
 C'est un site **statique** : de simples fichiers HTML (le contenu) et CSS (la mise en forme), sans base de
 données et sans outil de construction. Il suffit d'un éditeur de texte pour le modifier, et d'un
@@ -35,10 +36,16 @@ javadanslesbois/
 ├── *.html              les autres pages, toutes au même niveau que index.html
 ├── modele.html         modèle à copier pour créer une page (pas une page du site)
 ├── contact.php         envoi par e-mail du formulaire de contact (seul fichier PHP, section 10)
+├── 404.html            page « introuvable », affichée pour toute adresse inexistante
+├── favicon.ico         icône de l'onglet du navigateur (un chapiteau)
+├── robots.txt          consignes pour les moteurs de recherche
+├── sitemap.xml         plan du site pour les moteurs de recherche : liste de toutes les pages
 ├── assets/
 │   ├── css/style.css   toute la mise en forme du site, commentée
 │   ├── js/menu.js      seul script : met en évidence la page en cours dans le menu (facultatif)
-│   └── img/            images optimisées pour le web
+│   └── img/            images optimisées pour le web, dont :
+│       ├── icone-180.png        icône pour l'écran d'accueil des téléphones
+│       └── apercu-partage.jpg   image affichée quand une page est partagée (1200 × 630)
 ├── .htaccess           réglages du serveur web (sécurité)
 ├── .gitignore          fichiers que Git doit ignorer
 └── README.md           ce mode d'emploi
@@ -97,6 +104,10 @@ Les lignes entre `<!--` et `-->` sont des **commentaires** : invisibles sur le s
 2. Dans la nouvelle page, modifier :
    - le `<title>` (titre affiché dans l'onglet du navigateur et dans les moteurs de recherche) ;
    - la `<meta name="description">` (résumé d'une phrase pour les moteurs de recherche) ;
+   - les mêmes titre et résumé dans `og:title` et `og:description` (aperçu affiché quand la page est
+     partagée sur Facebook, WhatsApp…) ;
+   - l'adresse de la page dans `<link rel="canonical">` et `og:url`
+     (ex. `https://javadanslesbois.org/histoire.html`) ;
    - le contenu, entre `<main id="contenu">` et `</main>`.
    `modele.html` montre tous les éléments disponibles : titres, paragraphe d'introduction (`class="chapo"`),
    listes, image avec légende, cartes vers des sous-pages (`class="cartes"`).
@@ -105,6 +116,8 @@ Les lignes entre `<!--` et `-->` sont des **commentaires** : invisibles sur le s
    dans `modele.html`.
 5. Si c'est une sous-page (sous-menu), l'ajouter aussi aux cartes de la page de sa rubrique : sur téléphone,
    les sous-menus ne s'affichent pas, et les cartes sont le seul chemin vers la sous-page.
+6. Ajouter la page au plan du site `sitemap.xml` : copier une ligne `<url>…</url>` et changer le nom du
+   fichier. (Pour une page supprimée : retirer sa ligne.)
 
 ---
 

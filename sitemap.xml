@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Plan du site pour les moteurs de recherche : une ligne <url> par page.
+    Quand une page est ajoutée ou supprimée, ajouter ou retirer sa ligne ici (README, section 4).
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url><loc>https://javadanslesbois.org/</loc></url>
+    <url><loc>https://javadanslesbois.org/association.html</loc></url>
+    <url><loc>https://javadanslesbois.org/java.html</loc></url>
+    <url><loc>https://javadanslesbois.org/programmation-2015.html</loc></url>
+    <url><loc>https://javadanslesbois.org/lieu.html</loc></url>
+    <url><loc>https://javadanslesbois.org/partenaires.html</loc></url>
+    <url><loc>https://javadanslesbois.org/mediatheque.html</loc></url>
+    <url><loc>https://javadanslesbois.org/photos.html</loc></url>
+    <url><loc>https://javadanslesbois.org/visuels.html</loc></url>
+    <url><loc>https://javadanslesbois.org/videos.html</loc></url>
+    <url><loc>https://javadanslesbois.org/audio.html</loc></url>
+    <url><loc>https://javadanslesbois.org/contact.html</loc></url>
+    <url><loc>https://javadanslesbois.org/mentions-legales.html</loc></url>
+    <url><loc>https://javadanslesbois.org/photos-2001.html</loc></url>
+    <url><loc>https://javadanslesbois.org/photos-2003.html</loc></url>
+    <url><loc>https://javadanslesbois.org/photos-2005.html</loc></url>
+    <url><loc>https://javadanslesbois.org/photos-2006.html</loc></url>
+    <url><loc>https://javadanslesbois.org/photos-2007.html</loc></url>
+    <url><loc>https://javadanslesbois.org/photos-2009.html</loc></url>
+    <url><loc>https://javadanslesbois.org/photos-2011.html</loc></url>
+    <url><loc>https://javadanslesbois.org/photos-2012.html</loc></url>
+    <url><loc>https://javadanslesbois.org/photos-2013.html</loc></url>
+    <url><loc>https://javadanslesbois.org/photos-2015.html</loc></url>
+</urlset>
