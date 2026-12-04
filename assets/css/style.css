@@ -525,6 +525,111 @@ audio {
     background: var(--creme);
 }
 
+/* Visionneuse : la photo en grand, par-dessus la page, avec les boutons
+   précédente ‹, suivante › et fermer ×. Elle est créée par
+   assets/js/galerie.js quand on clique sur une vignette. */
+.visionneuse {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;                 /* hauteur réellement visible sur téléphone (barres du navigateur déduites) */
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgba(20, 15, 10, 0.97);
+    color: var(--creme);
+}
+
+/* Fond derrière la visionneuse (le navigateur en ajoute un, gris clair par défaut) */
+.visionneuse::backdrop {
+    background: rgb(20, 15, 10);
+}
+
+.visionneuse[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* La page derrière ne défile pas tant que la visionneuse est ouverte */
+body:has(.visionneuse[open]) {
+    overflow: hidden;
+}
+
+.visionneuse-cadre {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 3.5rem 0.5rem 0.75rem;  /* place pour le bouton × en haut */
+}
+
+/* La photo entière, aussi grande que possible sans dépasser de l'écran */
+.visionneuse-image {
+    max-width: 100%;
+    max-height: calc(100% - 2.5rem);  /* place pour la légende */
+    object-fit: contain;
+    transition: opacity 0.2s;
+}
+
+/* Photo en cours de chargement : estompée */
+.visionneuse.chargement .visionneuse-image {
+    opacity: 0.4;
+}
+
+.visionneuse-legende {
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+    font-style: normal;
+    text-align: center;
+}
+
+/* Boutons ronds, semi-transparents, bien visibles sur toutes les photos */
+.visionneuse-bouton {
+    position: absolute;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    border: 2px solid var(--creme);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.55);
+    color: var(--creme);
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.visionneuse-bouton:hover,
+.visionneuse-bouton:focus-visible {
+    background: var(--rouge);
+    outline: none;
+}
+
+.visionneuse-bouton[hidden] {
+    display: none;
+}
+
+.visionneuse-precedente {
+    left: 0.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.visionneuse-suivante {
+    right: 0.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.visionneuse-fermer {
+    top: 0.5rem;
+    right: 0.5rem;
+}
+
 
 /* ---------------------------------------------------------------------
    6. Pied de page
@@ -598,6 +703,25 @@ audio {
     /* Galerie : vignettes un peu plus grandes */
     .galerie {
         grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    }
+
+    /* Visionneuse : de la place à gauche et à droite pour les boutons ‹ et ›,
+       qui ne recouvrent ainsi pas la photo */
+    .visionneuse-cadre {
+        padding: 1rem 4.5rem;
+    }
+
+    .visionneuse-precedente {
+        left: 1rem;
+    }
+
+    .visionneuse-suivante {
+        right: 1rem;
+    }
+
+    .visionneuse-fermer {
+        top: 1rem;
+        right: 1rem;
     }
 
     /* Sous-menus déroulants : chaque rubrique sert de repère

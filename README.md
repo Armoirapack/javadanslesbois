@@ -42,7 +42,8 @@ javadanslesbois/
 ├── sitemap.xml         plan du site pour les moteurs de recherche : liste de toutes les pages
 ├── assets/
 │   ├── css/style.css   toute la mise en forme du site, commentée
-│   ├── js/menu.js      seul script : met en évidence la page en cours dans le menu (facultatif)
+│   ├── js/menu.js      met en évidence la page en cours dans le menu (facultatif)
+│   ├── js/galerie.js   visionneuse des galeries photos : photo en grand, précédente / suivante (facultatif)
 │   └── img/            images optimisées pour le web, dont :
 │       ├── icone-180.png        icône pour l'écran d'accueil des téléphones
 │       └── apercu-partage.jpg   image affichée quand une page est partagée (1200 × 630)
@@ -196,7 +197,13 @@ Chaque photo de galerie existe en **deux tailles** :
    ```
 
    `width` et `height` sont ceux de la **vignette**. `loading="lazy"` : la vignette n'est chargée que quand
-   on fait défiler la page jusqu'à elle.
+   on fait défiler la page jusqu'à elle. Le texte `alt` sert aussi de **légende** dans la visionneuse.
+
+**Visionneuse** : un clic sur une vignette ouvre la photo en grand par-dessus la page, avec les boutons
+précédente ‹ / suivante › (ou les flèches du clavier, ou un glissement du doigt sur téléphone) et × pour
+fermer (ou Échap, ou le bouton « retour »). C'est le script `assets/js/galerie.js`, chargé dans l'en-tête des
+pages de galerie par la ligne `<script src="assets/js/galerie.js" defer></script>` : à ajouter dans une
+**nouvelle** page de galerie. Rien à faire pour une nouvelle photo dans une galerie existante.
 
 Pour **retirer** une photo (par exemple à la demande d'une personne qui y figure) : supprimer sa ligne `<li>`
 dans la page, puis les deux fichiers image.
