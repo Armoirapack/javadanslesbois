@@ -247,6 +247,11 @@ dans le dossier `www/`.
 
 Tout le dépôt est copié sur le serveur, d'où le rôle du fichier `.htaccess` (section 1).
 
+**Adresse principale** : `https://javadanslesbois.org`. Le fichier `.htaccess` y renvoie automatiquement les
+visiteurs arrivant en `http://` ou par `www.javadanslesbois.org`. Les deux adresses (avec et sans `www`) sont
+déclarées dans l'hébergement OVH (*Mes sites*, même dossier `www/`, option SSL cochée) ; leurs certificats SSL
+(Let's Encrypt) sont renouvelés automatiquement par OVH.
+
 Les identifiants OVH et FTP ne doivent jamais être écrits dans ce dépôt.
 
 ---
