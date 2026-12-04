@@ -203,12 +203,30 @@ dans la page, puis les deux fichiers image.
 
 ### Vidéos
 
-Les vidéos sont intégrées avec le code fourni par YouTube, Vimeo ou Dailymotion. Pour en ajouter une, copier
-dans `videos.html` un bloc `<div class="video">…</div>` existant **et** le lien `<p class="video-lien">…</p>`
-qui le suit, puis changer l'identifiant de la vidéo dans les deux adresses. Ce lien direct permet de voir la
-vidéo même si le lecteur intégré refuse de s'afficher.
-Les vidéos ne s'affichent pas quand la page est ouverte depuis l'ordinateur (double-clic) : c'est normal,
-elles fonctionnent une fois le site en ligne.
+Deux sortes de vidéos coexistent dans `videos.html` :
+
+**Vidéos hébergées sur le site** (fichiers MP4, sans service extérieur). Elles sont trop lourdes pour GitHub
+(100 Mo maximum par fichier) : le dossier `assets/video/` est ignoré par Git et les fichiers sont envoyés
+**par FTP**, directement dans `www/assets/video/` sur le serveur. Ils ne sont donc **pas** dans le dépôt :
+en garder une copie de sauvegarde ailleurs. Pour en ajouter une :
+
+1. Format : MP4 (vidéo H.264, son AAC), le format que lisent tous les navigateurs.
+2. Nom de fichier sans espaces ni accents, ex. `java-dans-les-bois-2009-vendredi.mp4`.
+3. Une image d'aperçu (affichée avant la lecture), 640 pixels de large, dans `assets/img/videos/`.
+   Pour l'extraire de la vidéo avec FFmpeg (ici l'image à 10 minutes) :
+   `ffmpeg -ss 600 -i video.mp4 -frames:v 1 -vf scale=640:-2 -q:v 4 apercu.jpg`
+4. Envoyer le MP4 par FTP dans `www/assets/video/`.
+5. Dans `videos.html`, copier un bloc `<div class="video video-4-3"><video …>…</video></div>` et le lien
+   « Télécharger » qui le suit, puis changer le nom du fichier (trois fois), l'aperçu, le titre, la durée
+   et le poids. Classe `video-4-3` pour une vidéo au format 4:3 ; seulement `video` pour du 16:9.
+
+`preload="none"` : la vidéo n'est téléchargée que si le visiteur clique sur lecture.
+
+**Vidéos intégrées depuis YouTube, Vimeo ou Dailymotion.** Pour en ajouter une, copier un bloc
+`<div class="video"><iframe …></div>` existant **et** le lien `<p class="video-lien">…</p>` qui le suit, puis
+changer l'identifiant de la vidéo dans les deux adresses. Ce lien direct permet de voir la vidéo même si le
+lecteur intégré refuse de s'afficher. Ces vidéos ne s'affichent pas quand la page est ouverte depuis
+l'ordinateur (double-clic) : c'est normal, elles fonctionnent une fois le site en ligne.
 
 ---
 

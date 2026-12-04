@@ -42,6 +42,11 @@ desktop.ini
 ~$*
 .vscode/
 
+# --- Vidéos du festival (fichiers MP4) ---
+# Trop lourdes pour GitHub (100 Mo maximum par fichier) : elles sont envoyées par FTP
+# directement sur le serveur, dans www/assets/video/ (README, section 6, « Vidéos »).
+assets/video/
+
 # --- Images brutes (avant optimisation) ---
 # Déposer les originaux ici pendant le tri ; seules les versions optimisées
 # vont dans assets/img/.
