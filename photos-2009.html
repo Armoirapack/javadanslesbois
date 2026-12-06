@@ -20,8 +20,11 @@
     <meta property="og:image" content="https://javadanslesbois.org/assets/img/apercu-partage.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Bandeau de la Java dans les Bois : un chapiteau rayé dans les bois">
+    <meta property="og:image:alt" content="Java dans les Bois, 1998-2015 : le cochon de l'affiche 2015 s'envole d'un canon de cirque au-dessus d'un chapiteau, dans les bois">
     <meta name="twitter:card" content="summary_large_image">
+    <!-- Polices préchargées : le texte s'affiche plus vite dans la bonne police -->
+    <link rel="preload" href="assets/fonts/rye.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/style.css">
     <script src="assets/js/menu.js" defer></script>
     <script src="assets/js/galerie.js" defer></script>
@@ -89,7 +92,11 @@
         <li><a href="assets/img/photos/2009/tshirt-java-09-tny.jpg"><img src="assets/img/photos/2009/vignettes/tshirt-java-09-tny.jpg" alt="Java dans les Bois 2009, image 18 sur 18" width="300" height="162" loading="lazy"></a></li>
     </ul>
 
-    <p><a href="photos.html">← Toutes les années</a></p>
+    <nav class="annees" aria-label="Autres années">
+        <a class="bouton bouton-contour" href="photos-2007.html" rel="prev">← 2007</a>
+        <a class="annees-toutes" href="photos.html">Toutes les années</a>
+        <a class="bouton bouton-contour" href="photos-2011.html" rel="next">2011 →</a>
+    </nav>
 
 </main>
 <!-- FIN CONTENU -->

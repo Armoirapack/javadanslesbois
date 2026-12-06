@@ -20,8 +20,11 @@
     <meta property="og:image" content="https://javadanslesbois.org/assets/img/apercu-partage.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Bandeau de la Java dans les Bois : un chapiteau rayé dans les bois">
+    <meta property="og:image:alt" content="Java dans les Bois, 1998-2015 : le cochon de l'affiche 2015 s'envole d'un canon de cirque au-dessus d'un chapiteau, dans les bois">
     <meta name="twitter:card" content="summary_large_image">
+    <!-- Polices préchargées : le texte s'affiche plus vite dans la bonne police -->
+    <link rel="preload" href="assets/fonts/rye.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/style.css">
     <script src="assets/js/menu.js" defer></script>
 </head>
@@ -67,122 +70,182 @@
 
     <p class="chapo">Films, reportages et «&nbsp;zappings&nbsp;» de la Java dans les Bois, de 1998 à 2013.</p>
 
-    <p class="sommaire">Années&nbsp;: <a href="#v2013">2013</a> · <a href="#v2011">2011</a> · <a href="#v2009">2009</a> ·
-        <a href="#v2007">2007</a> · <a href="#v2005">2005</a> · <a href="#v2003">2003</a> · <a href="#v2001">2001</a> ·
-        <a href="#v1998">1998</a></p>
+    <nav class="sommaire" aria-label="Années">
+        <p class="sommaire-titre">Années</p>
+        <ul>
+            <li><a href="#v2013">2013</a></li>
+            <li><a href="#v2011">2011</a></li>
+            <li><a href="#v2009">2009</a></li>
+            <li><a href="#v2007">2007</a></li>
+            <li><a href="#v2005">2005</a></li>
+            <li><a href="#v2003">2003</a></li>
+            <li><a href="#v2001">2001</a></li>
+            <li><a href="#v1998">1998</a></li>
+        </ul>
+    </nav>
 
     <h2 id="v2013">2013</h2>
-    <h3>Le zapping du vendredi</h3>
-    <div class="video"><video controls preload="none" poster="assets/img/videos/apercu-2013-vendredi.jpg" title="Vidéo : Java dans les Bois 2013, le zapping du vendredi">
-        <source src="assets/video/java-dans-les-bois-2013-vendredi.mp4" type="video/mp4">
-        Votre navigateur ne peut pas lire cette vidéo&nbsp;: <a href="assets/video/java-dans-les-bois-2013-vendredi.mp4">téléchargez-la</a>.
-    </video></div>
-    <p class="video-lien"><a href="assets/video/java-dans-les-bois-2013-vendredi.mp4" download>Télécharger la vidéo</a> (MP4, 5&nbsp;min, 102&nbsp;Mo)</p>
-    <h3>Le zapping du samedi</h3>
-    <div class="video"><video controls preload="none" poster="assets/img/videos/apercu-2013-samedi.jpg" title="Vidéo : Java dans les Bois 2013, le zapping du samedi">
-        <source src="assets/video/java-dans-les-bois-2013-samedi.mp4" type="video/mp4">
-        Votre navigateur ne peut pas lire cette vidéo&nbsp;: <a href="assets/video/java-dans-les-bois-2013-samedi.mp4">téléchargez-la</a>.
-    </video></div>
-    <p class="video-lien"><a href="assets/video/java-dans-les-bois-2013-samedi.mp4" download>Télécharger la vidéo</a> (MP4, 5&nbsp;min, 97&nbsp;Mo)</p>
-    <h3>Le zapping du dimanche</h3>
-    <div class="video"><video controls preload="none" poster="assets/img/videos/apercu-2013-dimanche.jpg" title="Vidéo : Java dans les Bois 2013, le zapping du dimanche">
-        <source src="assets/video/java-dans-les-bois-2013-dimanche.mp4" type="video/mp4">
-        Votre navigateur ne peut pas lire cette vidéo&nbsp;: <a href="assets/video/java-dans-les-bois-2013-dimanche.mp4">téléchargez-la</a>.
-    </video></div>
-    <p class="video-lien"><a href="assets/video/java-dans-les-bois-2013-dimanche.mp4" download>Télécharger la vidéo</a> (MP4, 5&nbsp;min, 105&nbsp;Mo)</p>
+    <div class="videos">
+        <article class="video-carte">
+            <h3>Le zapping du vendredi</h3>
+        <div class="video"><video controls preload="none" poster="assets/img/videos/apercu-2013-vendredi.jpg" title="Vidéo : Java dans les Bois 2013, le zapping du vendredi">
+                <source src="assets/video/java-dans-les-bois-2013-vendredi.mp4" type="video/mp4">
+                Votre navigateur ne peut pas lire cette vidéo&nbsp;: <a href="assets/video/java-dans-les-bois-2013-vendredi.mp4">téléchargez-la</a>.
+            </video></div>
+            <p class="video-lien"><a href="assets/video/java-dans-les-bois-2013-vendredi.mp4" download>Télécharger la vidéo</a> (MP4, 5&nbsp;min, 102&nbsp;Mo)</p>
+        </article>
+        <article class="video-carte">
+            <h3>Le zapping du samedi</h3>
+        <div class="video"><video controls preload="none" poster="assets/img/videos/apercu-2013-samedi.jpg" title="Vidéo : Java dans les Bois 2013, le zapping du samedi">
+                <source src="assets/video/java-dans-les-bois-2013-samedi.mp4" type="video/mp4">
+                Votre navigateur ne peut pas lire cette vidéo&nbsp;: <a href="assets/video/java-dans-les-bois-2013-samedi.mp4">téléchargez-la</a>.
+            </video></div>
+            <p class="video-lien"><a href="assets/video/java-dans-les-bois-2013-samedi.mp4" download>Télécharger la vidéo</a> (MP4, 5&nbsp;min, 97&nbsp;Mo)</p>
+        </article>
+        <article class="video-carte">
+            <h3>Le zapping du dimanche</h3>
+        <div class="video"><video controls preload="none" poster="assets/img/videos/apercu-2013-dimanche.jpg" title="Vidéo : Java dans les Bois 2013, le zapping du dimanche">
+                <source src="assets/video/java-dans-les-bois-2013-dimanche.mp4" type="video/mp4">
+                Votre navigateur ne peut pas lire cette vidéo&nbsp;: <a href="assets/video/java-dans-les-bois-2013-dimanche.mp4">téléchargez-la</a>.
+            </video></div>
+            <p class="video-lien"><a href="assets/video/java-dans-les-bois-2013-dimanche.mp4" download>Télécharger la vidéo</a> (MP4, 5&nbsp;min, 105&nbsp;Mo)</p>
+        </article>
+    </div>
 
     <h2 id="v2011">2011</h2>
-    <h3>J-2</h3>
-    <div class="video"><video controls preload="none" poster="assets/img/videos/apercu-2011-j-2.jpg" title="Vidéo : Java dans les Bois 2011, J-2">
-        <source src="assets/video/java-dans-les-bois-2011-j-2.mp4" type="video/mp4">
-        Votre navigateur ne peut pas lire cette vidéo&nbsp;: <a href="assets/video/java-dans-les-bois-2011-j-2.mp4">téléchargez-la</a>.
-    </video></div>
-    <p class="video-lien"><a href="assets/video/java-dans-les-bois-2011-j-2.mp4" download>Télécharger la vidéo</a> (MP4, 3&nbsp;min, 64&nbsp;Mo)</p>
-    <h3>Départ imminent</h3>
-    <div class="video"><video controls preload="none" poster="assets/img/videos/apercu-2011-depart-imminent.jpg" title="Vidéo : Java dans les Bois 2011, départ imminent">
-        <source src="assets/video/java-dans-les-bois-2011-depart-imminent.mp4" type="video/mp4">
-        Votre navigateur ne peut pas lire cette vidéo&nbsp;: <a href="assets/video/java-dans-les-bois-2011-depart-imminent.mp4">téléchargez-la</a>.
-    </video></div>
-    <p class="video-lien"><a href="assets/video/java-dans-les-bois-2011-depart-imminent.mp4" download>Télécharger la vidéo</a> (MP4, 1&nbsp;min, 14&nbsp;Mo)</p>
-    <h3>Vendredi</h3>
-    <div class="video"><video controls preload="none" poster="assets/img/videos/apercu-2011-vendredi.jpg" title="Vidéo : Java dans les Bois 2011, vendredi">
-        <source src="assets/video/java-dans-les-bois-2011-vendredi.mp4" type="video/mp4">
-        Votre navigateur ne peut pas lire cette vidéo&nbsp;: <a href="assets/video/java-dans-les-bois-2011-vendredi.mp4">téléchargez-la</a>.
-    </video></div>
-    <p class="video-lien"><a href="assets/video/java-dans-les-bois-2011-vendredi.mp4" download>Télécharger la vidéo</a> (MP4, 5&nbsp;min, 102&nbsp;Mo)</p>
-    <h3>Samedi</h3>
-    <div class="video"><video controls preload="none" poster="assets/img/videos/apercu-2011-samedi.jpg" title="Vidéo : Java dans les Bois 2011, samedi">
-        <source src="assets/video/java-dans-les-bois-2011-samedi.mp4" type="video/mp4">
-        Votre navigateur ne peut pas lire cette vidéo&nbsp;: <a href="assets/video/java-dans-les-bois-2011-samedi.mp4">téléchargez-la</a>.
-    </video></div>
-    <p class="video-lien"><a href="assets/video/java-dans-les-bois-2011-samedi.mp4" download>Télécharger la vidéo</a> (MP4, 6&nbsp;min, 118&nbsp;Mo)</p>
-    <h3>Dimanche</h3>
-    <div class="video"><video controls preload="none" poster="assets/img/videos/apercu-2011-dimanche.jpg" title="Vidéo : Java dans les Bois 2011, dimanche">
-        <source src="assets/video/java-dans-les-bois-2011-dimanche.mp4" type="video/mp4">
-        Votre navigateur ne peut pas lire cette vidéo&nbsp;: <a href="assets/video/java-dans-les-bois-2011-dimanche.mp4">téléchargez-la</a>.
-    </video></div>
-    <p class="video-lien"><a href="assets/video/java-dans-les-bois-2011-dimanche.mp4" download>Télécharger la vidéo</a> (MP4, 6&nbsp;min, 115&nbsp;Mo)</p>
+    <div class="videos">
+        <article class="video-carte">
+            <h3>J-2</h3>
+        <div class="video"><video controls preload="none" poster="assets/img/videos/apercu-2011-j-2.jpg" title="Vidéo : Java dans les Bois 2011, J-2">
+                <source src="assets/video/java-dans-les-bois-2011-j-2.mp4" type="video/mp4">
+                Votre navigateur ne peut pas lire cette vidéo&nbsp;: <a href="assets/video/java-dans-les-bois-2011-j-2.mp4">téléchargez-la</a>.
+            </video></div>
+            <p class="video-lien"><a href="assets/video/java-dans-les-bois-2011-j-2.mp4" download>Télécharger la vidéo</a> (MP4, 3&nbsp;min, 64&nbsp;Mo)</p>
+        </article>
+        <article class="video-carte">
+            <h3>Départ imminent</h3>
+        <div class="video"><video controls preload="none" poster="assets/img/videos/apercu-2011-depart-imminent.jpg" title="Vidéo : Java dans les Bois 2011, départ imminent">
+                <source src="assets/video/java-dans-les-bois-2011-depart-imminent.mp4" type="video/mp4">
+                Votre navigateur ne peut pas lire cette vidéo&nbsp;: <a href="assets/video/java-dans-les-bois-2011-depart-imminent.mp4">téléchargez-la</a>.
+            </video></div>
+            <p class="video-lien"><a href="assets/video/java-dans-les-bois-2011-depart-imminent.mp4" download>Télécharger la vidéo</a> (MP4, 1&nbsp;min, 14&nbsp;Mo)</p>
+        </article>
+        <article class="video-carte">
+            <h3>Vendredi</h3>
+        <div class="video"><video controls preload="none" poster="assets/img/videos/apercu-2011-vendredi.jpg" title="Vidéo : Java dans les Bois 2011, vendredi">
+                <source src="assets/video/java-dans-les-bois-2011-vendredi.mp4" type="video/mp4">
+                Votre navigateur ne peut pas lire cette vidéo&nbsp;: <a href="assets/video/java-dans-les-bois-2011-vendredi.mp4">téléchargez-la</a>.
+            </video></div>
+            <p class="video-lien"><a href="assets/video/java-dans-les-bois-2011-vendredi.mp4" download>Télécharger la vidéo</a> (MP4, 5&nbsp;min, 102&nbsp;Mo)</p>
+        </article>
+        <article class="video-carte">
+            <h3>Samedi</h3>
+        <div class="video"><video controls preload="none" poster="assets/img/videos/apercu-2011-samedi.jpg" title="Vidéo : Java dans les Bois 2011, samedi">
+                <source src="assets/video/java-dans-les-bois-2011-samedi.mp4" type="video/mp4">
+                Votre navigateur ne peut pas lire cette vidéo&nbsp;: <a href="assets/video/java-dans-les-bois-2011-samedi.mp4">téléchargez-la</a>.
+            </video></div>
+            <p class="video-lien"><a href="assets/video/java-dans-les-bois-2011-samedi.mp4" download>Télécharger la vidéo</a> (MP4, 6&nbsp;min, 118&nbsp;Mo)</p>
+        </article>
+        <article class="video-carte">
+            <h3>Dimanche</h3>
+        <div class="video"><video controls preload="none" poster="assets/img/videos/apercu-2011-dimanche.jpg" title="Vidéo : Java dans les Bois 2011, dimanche">
+                <source src="assets/video/java-dans-les-bois-2011-dimanche.mp4" type="video/mp4">
+                Votre navigateur ne peut pas lire cette vidéo&nbsp;: <a href="assets/video/java-dans-les-bois-2011-dimanche.mp4">téléchargez-la</a>.
+            </video></div>
+            <p class="video-lien"><a href="assets/video/java-dans-les-bois-2011-dimanche.mp4" download>Télécharger la vidéo</a> (MP4, 6&nbsp;min, 115&nbsp;Mo)</p>
+        </article>
+    </div>
 
     <h2 id="v2009">2009</h2>
-    <h3>Vendredi</h3>
-    <div class="video"><video controls preload="none" poster="assets/img/videos/apercu-2009-vendredi.jpg" title="Vidéo : Java dans les Bois 2009, vendredi">
-        <source src="assets/video/java-dans-les-bois-2009-vendredi.mp4" type="video/mp4">
-        Votre navigateur ne peut pas lire cette vidéo&nbsp;: <a href="assets/video/java-dans-les-bois-2009-vendredi.mp4">téléchargez-la</a>.
-    </video></div>
-    <p class="video-lien"><a href="assets/video/java-dans-les-bois-2009-vendredi.mp4" download>Télécharger la vidéo</a> (MP4, 9&nbsp;min, 52&nbsp;Mo)</p>
-    <h3>Samedi</h3>
-    <div class="video"><video controls preload="none" poster="assets/img/videos/apercu-2009-samedi.jpg" title="Vidéo : Java dans les Bois 2009, samedi">
-        <source src="assets/video/java-dans-les-bois-2009-samedi.mp4" type="video/mp4">
-        Votre navigateur ne peut pas lire cette vidéo&nbsp;: <a href="assets/video/java-dans-les-bois-2009-samedi.mp4">téléchargez-la</a>.
-    </video></div>
-    <p class="video-lien"><a href="assets/video/java-dans-les-bois-2009-samedi.mp4" download>Télécharger la vidéo</a> (MP4, 9&nbsp;min, 55&nbsp;Mo)</p>
-    <h3>Dimanche</h3>
-    <div class="video"><video controls preload="none" poster="assets/img/videos/apercu-2009-dimanche.jpg" title="Vidéo : Java dans les Bois 2009, dimanche">
-        <source src="assets/video/java-dans-les-bois-2009-dimanche.mp4" type="video/mp4">
-        Votre navigateur ne peut pas lire cette vidéo&nbsp;: <a href="assets/video/java-dans-les-bois-2009-dimanche.mp4">téléchargez-la</a>.
-    </video></div>
-    <p class="video-lien"><a href="assets/video/java-dans-les-bois-2009-dimanche.mp4" download>Télécharger la vidéo</a> (MP4, 11&nbsp;min, 64&nbsp;Mo)</p>
+    <div class="videos">
+        <article class="video-carte">
+            <h3>Vendredi</h3>
+        <div class="video"><video controls preload="none" poster="assets/img/videos/apercu-2009-vendredi.jpg" title="Vidéo : Java dans les Bois 2009, vendredi">
+                <source src="assets/video/java-dans-les-bois-2009-vendredi.mp4" type="video/mp4">
+                Votre navigateur ne peut pas lire cette vidéo&nbsp;: <a href="assets/video/java-dans-les-bois-2009-vendredi.mp4">téléchargez-la</a>.
+            </video></div>
+            <p class="video-lien"><a href="assets/video/java-dans-les-bois-2009-vendredi.mp4" download>Télécharger la vidéo</a> (MP4, 9&nbsp;min, 52&nbsp;Mo)</p>
+        </article>
+        <article class="video-carte">
+            <h3>Samedi</h3>
+        <div class="video"><video controls preload="none" poster="assets/img/videos/apercu-2009-samedi.jpg" title="Vidéo : Java dans les Bois 2009, samedi">
+                <source src="assets/video/java-dans-les-bois-2009-samedi.mp4" type="video/mp4">
+                Votre navigateur ne peut pas lire cette vidéo&nbsp;: <a href="assets/video/java-dans-les-bois-2009-samedi.mp4">téléchargez-la</a>.
+            </video></div>
+            <p class="video-lien"><a href="assets/video/java-dans-les-bois-2009-samedi.mp4" download>Télécharger la vidéo</a> (MP4, 9&nbsp;min, 55&nbsp;Mo)</p>
+        </article>
+        <article class="video-carte">
+            <h3>Dimanche</h3>
+        <div class="video"><video controls preload="none" poster="assets/img/videos/apercu-2009-dimanche.jpg" title="Vidéo : Java dans les Bois 2009, dimanche">
+                <source src="assets/video/java-dans-les-bois-2009-dimanche.mp4" type="video/mp4">
+                Votre navigateur ne peut pas lire cette vidéo&nbsp;: <a href="assets/video/java-dans-les-bois-2009-dimanche.mp4">téléchargez-la</a>.
+            </video></div>
+            <p class="video-lien"><a href="assets/video/java-dans-les-bois-2009-dimanche.mp4" download>Télécharger la vidéo</a> (MP4, 11&nbsp;min, 64&nbsp;Mo)</p>
+        </article>
+    </div>
 
     <h2 id="v2007">2007</h2>
-    <div class="video video-4-3"><video controls preload="none" poster="assets/img/videos/apercu-2007.jpg" title="Vidéo : Java dans les Bois 2007">
-        <source src="assets/video/java-dans-les-bois-2007.mp4" type="video/mp4">
-        Votre navigateur ne peut pas lire cette vidéo&nbsp;: <a href="assets/video/java-dans-les-bois-2007.mp4">téléchargez-la</a>.
-    </video></div>
-    <p class="video-lien"><a href="assets/video/java-dans-les-bois-2007.mp4" download>Télécharger la vidéo</a> (MP4, 26&nbsp;min, 158&nbsp;Mo)</p>
-    <h3>Le bonus</h3>
-    <div class="video video-4-3"><video controls preload="none" poster="assets/img/videos/apercu-2007-bonus.jpg" title="Vidéo : Java dans les Bois 2007, bonus">
-        <source src="assets/video/java-dans-les-bois-2007-bonus.mp4" type="video/mp4">
-        Votre navigateur ne peut pas lire cette vidéo&nbsp;: <a href="assets/video/java-dans-les-bois-2007-bonus.mp4">téléchargez-la</a>.
-    </video></div>
-    <p class="video-lien"><a href="assets/video/java-dans-les-bois-2007-bonus.mp4" download>Télécharger la vidéo</a> (MP4, 24&nbsp;min, 144&nbsp;Mo)</p>
+    <div class="videos">
+        <article class="video-carte">
+        <div class="video video-4-3"><video controls preload="none" poster="assets/img/videos/apercu-2007.jpg" title="Vidéo : Java dans les Bois 2007">
+                <source src="assets/video/java-dans-les-bois-2007.mp4" type="video/mp4">
+                Votre navigateur ne peut pas lire cette vidéo&nbsp;: <a href="assets/video/java-dans-les-bois-2007.mp4">téléchargez-la</a>.
+            </video></div>
+            <p class="video-lien"><a href="assets/video/java-dans-les-bois-2007.mp4" download>Télécharger la vidéo</a> (MP4, 26&nbsp;min, 158&nbsp;Mo)</p>
+        </article>
+        <article class="video-carte">
+            <h3>Le bonus</h3>
+        <div class="video video-4-3"><video controls preload="none" poster="assets/img/videos/apercu-2007-bonus.jpg" title="Vidéo : Java dans les Bois 2007, bonus">
+                <source src="assets/video/java-dans-les-bois-2007-bonus.mp4" type="video/mp4">
+                Votre navigateur ne peut pas lire cette vidéo&nbsp;: <a href="assets/video/java-dans-les-bois-2007-bonus.mp4">téléchargez-la</a>.
+            </video></div>
+            <p class="video-lien"><a href="assets/video/java-dans-les-bois-2007-bonus.mp4" download>Télécharger la vidéo</a> (MP4, 24&nbsp;min, 144&nbsp;Mo)</p>
+        </article>
+    </div>
 
     <h2 id="v2005">2005</h2>
-    <div class="video video-4-3"><video controls preload="none" poster="assets/img/videos/apercu-2005.jpg" title="Vidéo : Java dans les Bois 2005">
-        <source src="assets/video/java-dans-les-bois-2005.mp4" type="video/mp4">
-        Votre navigateur ne peut pas lire cette vidéo&nbsp;: <a href="assets/video/java-dans-les-bois-2005.mp4">téléchargez-la</a>.
-    </video></div>
-    <p class="video-lien"><a href="assets/video/java-dans-les-bois-2005.mp4" download>Télécharger la vidéo</a> (MP4, 35&nbsp;min, 210&nbsp;Mo)</p>
+    <div class="videos">
+        <article class="video-carte">
+        <div class="video video-4-3"><video controls preload="none" poster="assets/img/videos/apercu-2005.jpg" title="Vidéo : Java dans les Bois 2005">
+                <source src="assets/video/java-dans-les-bois-2005.mp4" type="video/mp4">
+                Votre navigateur ne peut pas lire cette vidéo&nbsp;: <a href="assets/video/java-dans-les-bois-2005.mp4">téléchargez-la</a>.
+            </video></div>
+            <p class="video-lien"><a href="assets/video/java-dans-les-bois-2005.mp4" download>Télécharger la vidéo</a> (MP4, 35&nbsp;min, 210&nbsp;Mo)</p>
+        </article>
+    </div>
 
     <h2 id="v2003">2003</h2>
-    <div class="video video-4-3"><video controls preload="none" poster="assets/img/videos/apercu-2003.jpg" title="Vidéo : Java dans les Bois 2003">
-        <source src="assets/video/java-dans-les-bois-2003.mp4" type="video/mp4">
-        Votre navigateur ne peut pas lire cette vidéo&nbsp;: <a href="assets/video/java-dans-les-bois-2003.mp4">téléchargez-la</a>.
-    </video></div>
-    <p class="video-lien"><a href="assets/video/java-dans-les-bois-2003.mp4" download>Télécharger la vidéo</a> (MP4, 36&nbsp;min, 184&nbsp;Mo)</p>
+    <div class="videos">
+        <article class="video-carte">
+        <div class="video video-4-3"><video controls preload="none" poster="assets/img/videos/apercu-2003.jpg" title="Vidéo : Java dans les Bois 2003">
+                <source src="assets/video/java-dans-les-bois-2003.mp4" type="video/mp4">
+                Votre navigateur ne peut pas lire cette vidéo&nbsp;: <a href="assets/video/java-dans-les-bois-2003.mp4">téléchargez-la</a>.
+            </video></div>
+            <p class="video-lien"><a href="assets/video/java-dans-les-bois-2003.mp4" download>Télécharger la vidéo</a> (MP4, 36&nbsp;min, 184&nbsp;Mo)</p>
+        </article>
+    </div>
 
     <h2 id="v2001">2001</h2>
-    <div class="video video-4-3"><video controls preload="none" poster="assets/img/videos/apercu-2001.jpg" title="Vidéo : Java dans les Bois 2001">
-        <source src="assets/video/java-dans-les-bois-2001.mp4" type="video/mp4">
-        Votre navigateur ne peut pas lire cette vidéo&nbsp;: <a href="assets/video/java-dans-les-bois-2001.mp4">téléchargez-la</a>.
-    </video></div>
-    <p class="video-lien"><a href="assets/video/java-dans-les-bois-2001.mp4" download>Télécharger la vidéo</a> (MP4, 40&nbsp;min, 205&nbsp;Mo)</p>
+    <div class="videos">
+        <article class="video-carte">
+        <div class="video video-4-3"><video controls preload="none" poster="assets/img/videos/apercu-2001.jpg" title="Vidéo : Java dans les Bois 2001">
+                <source src="assets/video/java-dans-les-bois-2001.mp4" type="video/mp4">
+                Votre navigateur ne peut pas lire cette vidéo&nbsp;: <a href="assets/video/java-dans-les-bois-2001.mp4">téléchargez-la</a>.
+            </video></div>
+            <p class="video-lien"><a href="assets/video/java-dans-les-bois-2001.mp4" download>Télécharger la vidéo</a> (MP4, 40&nbsp;min, 205&nbsp;Mo)</p>
+        </article>
+    </div>
 
     <h2 id="v1998">1998 : la première Java</h2>
-    <div class="video"><video controls preload="none" poster="assets/img/videos/apercu-1998.jpg" title="Vidéo : Clip de la première Java dans les Bois, 1998">
-        <source src="assets/video/java-dans-les-bois-1998.mp4" type="video/mp4">
-        Votre navigateur ne peut pas lire cette vidéo&nbsp;: <a href="assets/video/java-dans-les-bois-1998.mp4">téléchargez-la</a>.
-    </video></div>
-    <p class="video-lien"><a href="assets/video/java-dans-les-bois-1998.mp4" download>Télécharger la vidéo</a> (MP4, 9&nbsp;min, 43&nbsp;Mo)</p>
+    <div class="videos">
+        <article class="video-carte">
+        <div class="video"><video controls preload="none" poster="assets/img/videos/apercu-1998.jpg" title="Vidéo : Clip de la première Java dans les Bois, 1998">
+                <source src="assets/video/java-dans-les-bois-1998.mp4" type="video/mp4">
+                Votre navigateur ne peut pas lire cette vidéo&nbsp;: <a href="assets/video/java-dans-les-bois-1998.mp4">téléchargez-la</a>.
+            </video></div>
+            <p class="video-lien"><a href="assets/video/java-dans-les-bois-1998.mp4" download>Télécharger la vidéo</a> (MP4, 9&nbsp;min, 43&nbsp;Mo)</p>
+        </article>
+    </div>
 
     <p class="note">Les vidéos de l'édition 2015 ne sont plus disponibles en ligne.</p>
 

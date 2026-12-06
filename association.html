@@ -20,8 +20,11 @@
     <meta property="og:image" content="https://javadanslesbois.org/assets/img/apercu-partage.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Bandeau de la Java dans les Bois : un chapiteau rayé dans les bois">
+    <meta property="og:image:alt" content="Java dans les Bois, 1998-2015 : le cochon de l'affiche 2015 s'envole d'un canon de cirque au-dessus d'un chapiteau, dans les bois">
     <meta name="twitter:card" content="summary_large_image">
+    <!-- Polices préchargées : le texte s'affiche plus vite dans la bonne police -->
+    <link rel="preload" href="assets/fonts/rye.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/style.css">
     <script src="assets/js/menu.js" defer></script>
 </head>
@@ -65,9 +68,25 @@
 
     <h1>L'association Gwallspered</h1>
 
-    <p class="sommaire">Sur cette page&nbsp;: <a href="#histoire">20 ans déjà</a> ·
-        <a href="#aujourdhui">Et aujourd'hui&nbsp;?</a> ·
-        <a href="#soirees">Les dernières soirées (2015-2024)</a></p>
+    <nav class="sommaire" aria-label="Sur cette page">
+        <p class="sommaire-titre">Sur cette page</p>
+        <ul>
+            <li><a href="#dates">En quelques dates</a></li>
+            <li><a href="#histoire">20 ans déjà</a></li>
+            <li><a href="#aujourdhui">Et aujourd'hui&nbsp;?</a></li>
+            <li><a href="#soirees">Les dernières soirées</a></li>
+        </ul>
+    </nav>
+
+    <h2 id="dates">En quelques dates</h2>
+    <ol class="reperes">
+        <li><span class="reperes-annee">1995</span> Le 16 décembre, un fest-noz inaugural à la MJC de Bégard lance l'association.</li>
+        <li><span class="reperes-annee">1996</span> Au banquet du premier anniversaire, dans la clairière de Guerun, naît l'idée d'un festival dans les bois.</li>
+        <li><span class="reperes-annee">1998</span> Première Java dans les Bois.</li>
+        <li><span class="reperes-annee">2015</span> 10<sup>e</sup> Java et 20 ans de l'association.</li>
+        <li><span class="reperes-annee">2024</span> Le 25 mai, le concert «&nbsp;Clap de fin&nbsp;». L'association se met en sommeil.</li>
+        <li><span class="reperes-annee">2025</span> Un coup de main aux fest-noz Bear Solidarité.</li>
+    </ol>
 
     <h2 id="histoire">Gwallspered, 20 ans déjà</h2>
     <p class="note">Texte écrit en 2015, pour les 20 ans de l'association.</p>
@@ -106,59 +125,82 @@
 
     <h2 id="soirees">Les dernières soirées (2015-2024)</h2>
 
-    <h3>Clap de fin – samedi 25 mai 2024, MJC de Bégard</h3>
-    <p>Le dernier grand concert de l'association, à partir de 19&nbsp;h, avec La Waso, Oxoloco, El Maout,
-        Grassman vs Bigfoot et DJ Antoine Calvino. Restauration sur place.</p>
-    <figure>
-        <img src="assets/img/soirees/2024-clap-de-fin.jpg" alt="Affiche du concert Gwallspered « Clap de fin », 25 mai 2024 à la MJC de Bégard : La Waso, Oxoloco, El Maout, Grassman vs Bigfoot, DJ Antoine Calvino, 10 euros, début 19 h" width="895" height="642" loading="lazy" class="affiche">
-    </figure>
-
-    <h3>Soirée concerts électro-punk – samedi 6 mai 2023, Saint-Éloi (Louargat)</h3>
-    <p>Apéro musical et repas à partir de 20&nbsp;h, entrée 12&nbsp;euros. Au programme&nbsp;:</p>
-    <ul>
-        <li><strong>Redneck Sound</strong>&nbsp;: DJ résident, reggae et dub&nbsp;;</li>
-        <li><strong>Kick et Flûte</strong>&nbsp;: électro-techno du futur, rythmes latinos, reggaeton et clarinette virevoltante&nbsp;;</li>
-        <li><strong>Dalle Béton</strong>&nbsp;: électro-punk et performance live, où l'on coule de vraies dalles&nbsp;;</li>
-        <li><strong>Tigre</strong>&nbsp;: électro-pop, une chevauchée fantastique et rêveuse dans un univers «&nbsp;Wild Wave&nbsp;».</li>
-    </ul>
-    <figure>
-        <img src="assets/img/soirees/2023-concerts-6-mai.jpg" alt="Affiche de la soirée concerts du 6 mai 2023 à Saint-Éloi" width="623" height="880" loading="lazy" class="affiche">
-    </figure>
-
-    <h3>Cabaret Fou de la Saint-Valentin – 9 février 2019, MJC de Bégard</h3>
-    <p>Une Saint-Valentin tellement décalée qu'elle avance d'une semaine&nbsp;! Le premier week-end des vacances
-        de février, avec une «&nbsp;tombola de l'Amour&nbsp;». Dress-code&nbsp;: sexy-chic.</p>
-    <figure>
-        <img src="assets/img/soirees/2019-cabaret-fou.jpg" alt="Affiche du Cabaret Fou de la Saint-Valentin, 9 février 2019 à la MJC de Bégard" width="637" height="900" loading="lazy" class="affiche">
-    </figure>
-
-    <h3>Boul'Noz – 7 avril 2018, boulodrome de Bégard</h3>
-    <p>À partir de 19&nbsp;h, au boulodrome situé derrière la MJC.</p>
-    <figure>
-        <img src="assets/img/soirees/2018-boul-noz.jpg" alt="Affiche du Boul'Noz du 7 avril 2018 à Bégard" width="900" height="692" loading="lazy" class="affiche">
-    </figure>
-
-    <h3>Assemblée générale du 10 mars 2018</h3>
-    <p>Un nouveau bureau est élu. Article du Télégramme&nbsp;:
-        <a href="https://www.letelegramme.fr/cotes-darmor/begard/gwallspered-un-bilan-en-demi-teinte-09-03-2018-11879758.php">Gwallspered, un bilan en demi-teinte</a>.</p>
-
-    <h3>Concert électro – samedi 17 décembre 2016, MJC de Bégard</h3>
-    <figure>
-        <img src="assets/img/soirees/2016-concert-electro.jpg" alt="Affiche du concert électro du 17 décembre 2016 à la MJC de Bégard" width="900" height="727" loading="lazy" class="affiche">
-    </figure>
-
-    <h3>Assemblée générale du 20 février 2016</h3>
-    <p>Un nouveau bureau est élu. Article du Télégramme&nbsp;:
-        <a href="https://www.letelegramme.fr/cotes-darmor/begard/gwallspered-un-nouveau-bureau-22-02-2016-10965902.php">Gwallspered, un nouveau bureau</a>.</p>
-
-    <h3>Fête de la musique – samedi 20 juin 2015, halles de Bégard</h3>
-    <p>La MJC du Pays de Bégard, Gwallspered, l'École de musique des 3 Rivières, la fondation Bon Sauveur, la mairie
-        de Bégard et le Pays de Bégard (rien que ça&nbsp;!) se sont unis pour proposer, sous les halles de la place
-        de la République, une fête de la musique des plus populaires et conviviales, mettant en avant les pratiques
-        musicales amateures dans toute leur diversité.</p>
-    <figure>
-        <img src="assets/img/soirees/2015-fete-de-la-musique.jpg" alt="Affiche de la Fête de la musique du 20 juin 2015 à Bégard" width="1000" height="707" loading="lazy">
-    </figure>
+    <ol class="chronologie">
+        <li>
+            <div>
+                <p class="chronologie-date">Samedi 25 mai 2024 · MJC de Bégard</p>
+                <h3>Clap de fin</h3>
+                <p>Le dernier grand concert de l'association, à partir de 19&nbsp;h, avec La Waso, Oxoloco, El Maout,
+                    Grassman vs Bigfoot et DJ Antoine Calvino. Restauration sur place.</p>
+            </div>
+            <img src="assets/img/soirees/2024-clap-de-fin.jpg" alt="Affiche du concert Gwallspered « Clap de fin », 25 mai 2024 à la MJC de Bégard : La Waso, Oxoloco, El Maout, Grassman vs Bigfoot, DJ Antoine Calvino, 10 euros, début 19 h" width="895" height="642" loading="lazy" class="affiche">
+        </li>
+        <li>
+            <div>
+                <p class="chronologie-date">Samedi 6 mai 2023 · Saint-Éloi (Louargat)</p>
+                <h3>Soirée concerts électro-punk</h3>
+                <p>Apéro musical et repas à partir de 20&nbsp;h, entrée 12&nbsp;euros. Au programme&nbsp;:</p>
+                <ul>
+                    <li><strong>Redneck Sound</strong>&nbsp;: DJ résident, reggae et dub&nbsp;;</li>
+                    <li><strong>Kick et Flûte</strong>&nbsp;: électro-techno du futur, rythmes latinos, reggaeton et clarinette virevoltante&nbsp;;</li>
+                    <li><strong>Dalle Béton</strong>&nbsp;: électro-punk et performance live, où l'on coule de vraies dalles&nbsp;;</li>
+                    <li><strong>Tigre</strong>&nbsp;: électro-pop, une chevauchée fantastique et rêveuse dans un univers «&nbsp;Wild Wave&nbsp;».</li>
+                </ul>
+            </div>
+            <img src="assets/img/soirees/2023-concerts-6-mai.jpg" alt="Affiche de la soirée concerts du 6 mai 2023 à Saint-Éloi" width="623" height="880" loading="lazy" class="affiche">
+        </li>
+        <li>
+            <div>
+                <p class="chronologie-date">9 février 2019 · MJC de Bégard</p>
+                <h3>Cabaret Fou de la Saint-Valentin</h3>
+                <p>Une Saint-Valentin tellement décalée qu'elle avance d'une semaine&nbsp;! Le premier week-end des vacances
+                    de février, avec une «&nbsp;tombola de l'Amour&nbsp;». Dress-code&nbsp;: sexy-chic.</p>
+            </div>
+            <img src="assets/img/soirees/2019-cabaret-fou.jpg" alt="Affiche du Cabaret Fou de la Saint-Valentin, 9 février 2019 à la MJC de Bégard" width="637" height="900" loading="lazy" class="affiche">
+        </li>
+        <li>
+            <div>
+                <p class="chronologie-date">7 avril 2018 · Boulodrome de Bégard</p>
+                <h3>Boul'Noz</h3>
+                <p>À partir de 19&nbsp;h, au boulodrome situé derrière la MJC.</p>
+            </div>
+            <img src="assets/img/soirees/2018-boul-noz.jpg" alt="Affiche du Boul'Noz du 7 avril 2018 à Bégard" width="900" height="692" loading="lazy" class="affiche">
+        </li>
+        <li>
+            <div>
+                <p class="chronologie-date">10 mars 2018</p>
+                <h3>Assemblée générale</h3>
+                <p>Un nouveau bureau est élu. Article du Télégramme&nbsp;:
+                    <a href="https://www.letelegramme.fr/cotes-darmor/begard/gwallspered-un-bilan-en-demi-teinte-09-03-2018-11879758.php">Gwallspered, un bilan en demi-teinte</a>.</p>
+            </div>
+        </li>
+        <li>
+            <div>
+                <p class="chronologie-date">Samedi 17 décembre 2016 · MJC de Bégard</p>
+                <h3>Concert électro</h3>
+            </div>
+            <img src="assets/img/soirees/2016-concert-electro.jpg" alt="Affiche du concert électro du 17 décembre 2016 à la MJC de Bégard" width="900" height="727" loading="lazy" class="affiche">
+        </li>
+        <li>
+            <div>
+                <p class="chronologie-date">20 février 2016</p>
+                <h3>Assemblée générale</h3>
+                <p>Un nouveau bureau est élu. Article du Télégramme&nbsp;:
+                    <a href="https://www.letelegramme.fr/cotes-darmor/begard/gwallspered-un-nouveau-bureau-22-02-2016-10965902.php">Gwallspered, un nouveau bureau</a>.</p>
+            </div>
+        </li>
+        <li>
+            <div>
+                <p class="chronologie-date">Samedi 20 juin 2015 · Halles de Bégard</p>
+                <h3>Fête de la musique</h3>
+                <p>La MJC du Pays de Bégard, Gwallspered, l'École de musique des 3 Rivières, la fondation Bon Sauveur, la mairie
+                    de Bégard et le Pays de Bégard (rien que ça&nbsp;!) se sont unis pour proposer, sous les halles de la place
+                    de la République, une fête de la musique des plus populaires et conviviales, mettant en avant les pratiques
+                    musicales amateures dans toute leur diversité.</p>
+            </div>
+            <img src="assets/img/soirees/2015-fete-de-la-musique.jpg" alt="Affiche de la Fête de la musique du 20 juin 2015 à Bégard" width="1000" height="707" loading="lazy" class="affiche">
+        </li>
+    </ol>
 
 </main>
 <!-- FIN CONTENU -->

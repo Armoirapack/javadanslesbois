@@ -20,8 +20,11 @@
     <meta property="og:image" content="https://javadanslesbois.org/assets/img/apercu-partage.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Bandeau de la Java dans les Bois : un chapiteau rayé dans les bois">
+    <meta property="og:image:alt" content="Java dans les Bois, 1998-2015 : le cochon de l'affiche 2015 s'envole d'un canon de cirque au-dessus d'un chapiteau, dans les bois">
     <meta name="twitter:card" content="summary_large_image">
+    <!-- Polices préchargées : le texte s'affiche plus vite dans la bonne police -->
+    <link rel="preload" href="assets/fonts/rye.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/style.css">
     <script src="assets/js/menu.js" defer></script>
     <script src="assets/js/galerie.js" defer></script>
@@ -69,8 +72,14 @@
     <p class="chapo">Les affiches de la Java et des soirées de l'association, les goodies, et quelques affiches
         restées dans les cartons. Cliquez sur une image pour l'agrandir.</p>
 
-    <p class="sommaire">Sur cette page&nbsp;: <a href="#affiches">Affiches</a> · <a href="#goodies">Goodies</a> ·
-        <a href="#non-diffusees">Affiches non diffusées</a></p>
+    <nav class="sommaire" aria-label="Sur cette page">
+        <p class="sommaire-titre">Sur cette page</p>
+        <ul>
+            <li><a href="#affiches">Affiches</a></li>
+            <li><a href="#goodies">Goodies</a></li>
+            <li><a href="#non-diffusees">Affiches non diffusées</a></li>
+        </ul>
+    </nav>
 
     <h2 id="affiches">Affiches</h2>
     <ul class="galerie galerie-entiere">

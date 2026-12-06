@@ -18,7 +18,7 @@
 
    Rien à modifier ici pour ajouter une photo : il suffit qu'elle soit
    dans une liste <ul class="galerie"> (README, section 6).
-   La mise en forme de la visionneuse est dans style.css, section 5.
+   La mise en forme de la visionneuse est dans style.css, section 7.
    ===================================================================== */
 
 (function () {

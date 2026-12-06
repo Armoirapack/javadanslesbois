@@ -40,11 +40,14 @@
     <meta property="og:image" content="https://javadanslesbois.org/assets/img/apercu-partage.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Bandeau de la Java dans les Bois : un chapiteau rayé dans les bois">
+    <meta property="og:image:alt" content="Java dans les Bois, 1998-2015 : le cochon de l'affiche 2015 s'envole d'un canon de cirque au-dessus d'un chapiteau, dans les bois">
     <meta name="twitter:card" content="summary_large_image">
 
+    <!-- Polices préchargées : le texte s'affiche plus vite dans la bonne police -->
+    <link rel="preload" href="assets/fonts/rye.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/style.css">
-    <!-- Script facultatif : met en évidence la page en cours dans le menu -->
+    <!-- Script facultatif : met en évidence la page en cours dans le menu, bouton « Menu » sur téléphone -->
     <script src="assets/js/menu.js" defer></script>
 </head>
 <body>
@@ -85,12 +88,24 @@
 <!-- DÉBUT CONTENU (propre à chaque page) -->
 <main id="contenu">
 
+    <!-- Le premier titre (h1) s'affiche dans un bandeau kraft, avec l'arabesque
+         et la lisière de buissons : rien à ajouter. -->
     <h1>Titre de la page</h1>
 
     <p class="chapo">Paragraphe d'introduction, un peu plus grand que le reste du texte.
         À supprimer si la page n'en a pas besoin.</p>
 
-    <h2>Un sous-titre</h2>
+    <!-- Sommaire : liens vers les parties de la page (chaque h2 visé porte un id) -->
+    <nav class="sommaire" aria-label="Sur cette page">
+        <p class="sommaire-titre">Sur cette page</p>
+        <ul>
+            <li><a href="#texte">Texte</a></li>
+            <li><a href="#dates">Dates</a></li>
+            <li><a href="#rubrique">Dans cette rubrique</a></li>
+        </ul>
+    </nav>
+
+    <h2 id="texte">Un sous-titre</h2>
     <p>Un paragraphe de texte ordinaire, avec <a href="index.html">un lien</a>
         et un mot <strong>en gras</strong>.</p>
 
@@ -99,6 +114,12 @@
         <li>avec plusieurs éléments.</li>
     </ul>
 
+    <!-- Bouton : un lien mis en avant ; « bouton-contour » pour un bouton plus discret -->
+    <p>
+        <a class="bouton" href="contact.html">Écrire à l'association</a>
+        <a class="bouton bouton-contour" href="photos.html">Voir les photos</a>
+    </p>
+
     <!-- Image avec légende -->
     <figure>
         <img src="assets/img/logo-gwallspered.png" alt="Le lutin, emblème de l'association Gwallspered"
@@ -106,10 +127,39 @@
         <figcaption>Légende de l'image.</figcaption>
     </figure>
 
+    <!-- Chiffres clés, présentés comme des tickets de cirque -->
+    <ul class="chiffres">
+        <li><strong>10</strong> éditions</li>
+        <li><strong>3</strong> jours de fête</li>
+    </ul>
+
+    <!-- Grandes dates sur une ligne de temps (horizontale sur ordinateur) -->
+    <h2 id="dates">En quelques dates</h2>
+    <ol class="reperes">
+        <li><span class="reperes-annee">1995</span> Ce qui s'est passé cette année-là.</li>
+        <li><span class="reperes-annee">1998</span> Ce qui s'est passé cette année-là.</li>
+    </ol>
+
+    <!-- Chronologie : des événements datés, avec leur affiche à côté (facultative) -->
+    <ol class="chronologie">
+        <li>
+            <div>
+                <p class="chronologie-date">Samedi 25 mai 2024 · MJC de Bégard</p>
+                <h3>Nom de la soirée</h3>
+                <p>Description de la soirée.</p>
+            </div>
+            <img src="assets/img/soirees/2024-clap-de-fin.jpg" alt="Affiche de la soirée" width="895" height="642" loading="lazy" class="affiche">
+        </li>
+    </ol>
+
+    <!-- Séparateur (une arabesque) -->
+    <hr>
+
     <!-- Liste de sous-pages, sous forme de cartes : à utiliser dans les pages de rubrique
-         (La Java, Médiathèque) pour mener aux sous-pages. Elle remplace les sous-menus
-         sur téléphone, qui n'affiche que les rubriques. -->
-    <h2>Dans cette rubrique</h2>
+         (La Java, Médiathèque) pour mener aux sous-pages. Sans JavaScript, le téléphone
+         n'affiche que les rubriques du menu : ces cartes mènent alors aux sous-pages.
+         Une image est possible en tête de carte (voir index.html). -->
+    <h2 id="rubrique">Dans cette rubrique</h2>
     <ul class="cartes">
         <li>
             <a href="photos.html">

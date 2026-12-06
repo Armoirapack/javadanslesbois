@@ -4,53 +4,121 @@
    Toute la mise en forme du site est dans ce fichier, utilisé par
    toutes les pages. Une modification ici s'applique partout.
 
-   Organisation (dans cet ordre) :
-     1. Couleurs et polices (variables)   ← le plus souvent modifié
-     2. Bases (page, textes, liens, images)
-     3. En-tête et menu
-     4. Contenu des pages
-     5. Galeries photos                   ← à écrire à l'étape 4
-     6. Pied de page
-     7. Écrans larges (ordinateur, tablette)
+   Direction artistique : un site moderne et aéré, avec des clins d'œil
+   à l'affiche de la Java dans les Bois 2015 (le cirque, le cochon
+   canon) : lettrage « cirque » Rye pour les titres, papier kraft,
+   rouge brique, chapiteau rayé, lisière de buissons, arabesque.
 
-   Principe « mobile d'abord » : les règles des sections 1 à 6 sont
-   prévues pour un téléphone. La section 7 ajoute ce qui change quand
-   l'écran est assez large (menu horizontal, sous-menus déroulants…).
+   Organisation (dans cet ordre) :
+     1. Polices
+     2. Couleurs, tailles, espacements (variables)  ← le plus souvent modifié
+     3. Bases (page, textes, liens, images)
+     4. En-tête et menu
+     5. Mise en page du contenu (colonnes, bandeau de titre)
+     6. Éléments de contenu (cartes, tableaux, vidéos, formulaire…)
+     7. Galeries photos et visionneuse
+     8. Page d'accueil (grand visuel, frise des affiches…)
+     9. Pied de page
+    10. Animations (et leur arrêt pour qui le demande)
+
+   Principe « mobile d'abord » : les règles sont prévues pour un
+   téléphone ; les blocs « @media (min-width: …) » ajoutent ce qui
+   change sur un écran plus large. Ils sont placés juste après les
+   règles qu'ils complètent.
 
    Astuce : une « variable » (--nom) se définit une fois dans la
-   section 1 et s'utilise partout avec var(--nom). Changer la couleur
+   section 2 et s'utilise partout avec var(--nom). Changer la couleur
    à un seul endroit la change sur tout le site.
    ===================================================================== */
 
 
 /* ---------------------------------------------------------------------
-   1. Couleurs et polices
-   Charte reprise du bandeau de la Java dans les Bois 2015 :
-   papier kraft, rouge brique, gris anthracite, vert olive, crème.
-   Les couples texte/fond choisis sont assez contrastés pour être lus
-   par tous (norme d'accessibilité WCAG, contraste d'au moins 4,5:1).
+   1. Polices (fichiers dans assets/fonts/, licence libre OFL)
+   - Rye : lettrage de cirque / western, proche de celui de l'affiche
+     2015. Réservée aux titres : illisible en texte courant.
+   - Bricolage Grotesque : police du texte, moderne et chaleureuse.
+     C'est une police « variable » : un seul fichier pour toutes les
+     graisses, de 200 (fin) à 800 (très gras).
+   font-display: swap : le texte s'affiche tout de suite avec une police
+   de secours, puis la bonne police la remplace dès qu'elle est chargée.
    --------------------------------------------------------------------- */
-:root {
-    --kraft: #ddc296;               /* fond de la page (celui de l'ancien site) */
-    --papier: #f8efd9;              /* fond de la zone de contenu */
-    --rouge: #973425;               /* cadres, titres, liens */
-    --rouge-fonce: #6e2419;         /* liens survolés */
-    --gris: #5f5751;                /* menu et pied de page */
-    --olive: #a99850;               /* filets décoratifs */
-    --creme: #fcfbea;               /* texte sur fond gris ou rouge */
-    --texte: #2b2118;               /* texte courant (brun très foncé) */
+@font-face {
+    font-family: "Rye";
+    src: url("../fonts/rye.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
 
-    /* Polices déjà installées sur les ordinateurs et téléphones :
-       aucune police à télécharger, le site reste rapide. */
-    --police-texte: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    --police-titres: Georgia, "Times New Roman", serif;
+@font-face {
+    font-family: "Bricolage Grotesque";
+    src: url("../fonts/bricolage-grotesque-latin.woff2") format("woff2");
+    font-weight: 200 800;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
-    --largeur-max: 60rem;           /* largeur maximale du contenu (environ 960 pixels) */
+@font-face {
+    font-family: "Bricolage Grotesque";
+    src: url("../fonts/bricolage-grotesque-latin-ext.woff2") format("woff2");
+    font-weight: 200 800;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 
 /* ---------------------------------------------------------------------
-   2. Bases
+   2. Couleurs, tailles, espacements
+   Couleurs reprises de l'affiche 2015. Les couples texte/fond utilisés
+   sont assez contrastés pour être lus par tous (norme d'accessibilité
+   WCAG, contraste d'au moins 4,5:1 pour le texte courant).
+   --------------------------------------------------------------------- */
+:root {
+    /* Fonds */
+    --fond: #fbf6ea;                /* fond de la page : crème très clair */
+    --papier: #f5ead2;              /* fond des encadrés */
+    --kraft: #ddc296;               /* papier kraft de l'affiche (bandeaux, accents) */
+    --kraft-clair: #ecdcb9;
+    --ciel: #cdd5b9;                /* vert-bleu pâle du ciel de l'affiche */
+    --nuage: #fffcee;               /* nuages, cartes */
+
+    /* Couleurs de l'affiche */
+    --rouge: #973425;               /* titres, liens, boutons (lisible sur tous les fonds clairs) */
+    --rouge-fonce: #6e2419;         /* liens survolés */
+    --rouge-vif: #b8402c;           /* décor seulement (rayures du chapiteau) : pas pour du texte */
+    --moutarde: #f2bb52;            /* rayures du chapiteau, soulignés, détails */
+    --orange: #e8873a;              /* fanion du chapiteau */
+    --olive: #a99850;               /* buissons, filets décoratifs */
+    --olive-fonce: #6f6430;
+    --gris: #4a4340;                /* anthracite : pied de page, texte secondaire */
+    --creme: #fcfbea;               /* texte sur fond gris ou rouge */
+    --texte: #2b2118;               /* texte courant (brun très foncé) */
+    --texte-doux: #5c4f44;          /* légendes, notes */
+
+    /* Polices (avec des polices de secours, le temps du chargement) */
+    --police-texte: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --police-titres: "Rye", Georgia, "Times New Roman", serif;
+
+    /* Largeurs */
+    --mesure: 44rem;                /* largeur du texte : environ 75 caractères par ligne, confortable */
+    --largeur-max: 74rem;           /* largeur des grilles (cartes, galeries) */
+
+    /* Arrondis, ombres */
+    --arrondi: 14px;
+    --arrondi-petit: 8px;
+    --ombre: 0 1px 2px rgba(60, 40, 20, 0.08), 0 6px 20px -6px rgba(60, 40, 20, 0.18);
+    --ombre-forte: 0 2px 4px rgba(60, 40, 20, 0.1), 0 18px 40px -12px rgba(60, 40, 20, 0.35);
+
+    /* Grain de papier, posé très légèrement sur le fond (image générée,
+       aucun fichier à charger) */
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+
+/* ---------------------------------------------------------------------
+   3. Bases
    --------------------------------------------------------------------- */
 
 /* Les largeurs indiquées incluent les marges intérieures et les bordures */
@@ -60,41 +128,121 @@
     box-sizing: border-box;
 }
 
+html {
+    /* Un clic sur un lien vers une partie de la page (#…) fait défiler en douceur,
+       en laissant la place de l'en-tête qui reste en haut de l'écran */
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
 body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;              /* le pied de page reste en bas, même sur une page courte */
     margin: 0;
-    background-color: var(--kraft);
+    background: var(--grain) var(--fond);
+    background-size: 220px 220px;
     color: var(--texte);
     font-family: var(--police-texte);
-    font-size: 1.0625rem;           /* 17 pixels : confortable à lire */
-    line-height: 1.6;
+    font-size: 1.0625rem;           /* 17 pixels sur téléphone… */
+    line-height: 1.65;
+    font-synthesis: none;           /* pas de faux gras ni de faux italique pour Rye */
+}
+
+@media (min-width: 50rem) {
+    body {
+        font-size: 1.125rem;        /* … 18 pixels sur ordinateur */
+    }
 }
 
 h1,
 h2,
-h3 {
+h3,
+h4 {
+    margin: 0 0 0.6em;
+    line-height: 1.15;
+    text-wrap: balance;             /* titres sur plusieurs lignes : lignes de longueur égale */
+}
+
+/* Grands titres : lettrage de cirque */
+h1,
+h2 {
     font-family: var(--police-titres);
+    font-weight: 400;
     color: var(--rouge);
-    line-height: 1.2;
+    letter-spacing: 0.01em;
+}
+
+h1 {
+    font-size: clamp(2.3rem, 1.5rem + 3.6vw, 4rem);  /* taille qui suit la largeur de l'écran */
+}
+
+h2 {
+    margin-top: 2.2em;
+    font-size: clamp(1.65rem, 1.3rem + 1.6vw, 2.3rem);
+}
+
+/* Petits titres : police du texte, en gras (Rye serait trop chargée) */
+h3,
+h4 {
+    font-family: var(--police-texte);
+    font-weight: 750;
+    color: var(--texte);
+}
+
+h3 {
+    margin-top: 1.8em;
+    font-size: 1.3rem;
+}
+
+p,
+ul,
+ol {
+    margin: 0 0 1em;
+}
+
+p {
+    text-wrap: pretty;              /* évite un mot seul en fin de paragraphe */
+}
+
+strong {
+    font-weight: 700;
 }
 
 a {
     color: var(--rouge);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    transition: color 0.15s, text-decoration-color 0.15s;
 }
 
 a:hover {
     color: var(--rouge-fonce);
+    text-decoration-thickness: 2px;
 }
 
 /* Contour bien visible autour de l'élément sélectionné au clavier (touche Tab) */
-a:focus-visible {
+:focus-visible {
     outline: 3px solid var(--rouge);
-    outline-offset: 2px;
+    outline-offset: 3px;
+    border-radius: 2px;
 }
 
 /* Une image ne dépasse jamais la largeur de son conteneur (utile sur téléphone) */
-img {
+img,
+video {
     max-width: 100%;
     height: auto;
+}
+
+hr {
+    width: 100%;
+    height: 40px;
+    margin: 2.5rem 0;
+    border: 0;
+    background: url("../img/decor/ornement-olive.svg") center / 12rem 2rem no-repeat;
 }
 
 /* Lien « Aller au contenu » : invisible, sauf quand on navigue au clavier.
@@ -107,58 +255,81 @@ img {
 .lien-evitement:focus {
     left: 1rem;
     top: 1rem;
-    z-index: 10;
+    z-index: 100;
     padding: 0.5rem 1rem;
     background: var(--creme);
 }
 
 
 /* ---------------------------------------------------------------------
-   3. En-tête et menu
+   4. En-tête et menu
+   L'en-tête reste collé en haut de l'écran pendant le défilement.
+   Sur téléphone, le menu est replié derrière un bouton « Menu » que
+   crée assets/js/menu.js (sans JavaScript, le menu reste affiché en
+   entier sous le titre : le site reste utilisable).
    --------------------------------------------------------------------- */
 
 .entete {
-    max-width: var(--largeur-max);
-    margin: 0 auto;
-    padding: 1rem 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 0.75rem;
+    padding: 0.6rem max(1rem, (100% - var(--largeur-max)) / 2);
+    background: rgba(251, 246, 234, 0.92);
+    border-bottom: 1px solid rgba(151, 52, 37, 0.15);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
 }
 
 /* Logo + titre + sous-titre : l'ensemble est un lien vers l'accueil.
    Disposition en grille : le logo à gauche, les deux lignes de texte à droite. */
 .entete-marque {
+    flex: 1 1 0;                    /* prend la place libre, sans pousser le bouton « Menu » à la ligne */
+    min-width: 0;
     display: grid;
     grid-template-columns: auto 1fr;
-    column-gap: 1rem;
+    column-gap: 0.7rem;
     align-items: center;
     color: var(--texte);
     text-decoration: none;
 }
 
+.entete-marque:hover {
+    color: var(--texte);
+}
+
 .entete-marque img {
     grid-row: span 2;               /* le logo occupe la hauteur des deux lignes */
-    width: 4.5rem;                  /* logo réduit sur téléphone (agrandi en section 7) */
+    width: 3rem;
+    mix-blend-mode: multiply;       /* le blanc du logo se fond dans le fond crème */
 }
 
 .entete-titre {
     align-self: end;
     font-family: var(--police-titres);
-    font-size: 1.3rem;              /* tient sur une ligne sur téléphone (agrandi en section 7) */
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    font-size: 1.25rem;
+    line-height: 1.1;
     color: var(--rouge);
 }
 
+/* Sous-titre masqué sur petit téléphone (place pour le bouton « Menu ») */
 .entete-soustitre {
+    display: none;
     align-self: start;
-    font-size: 0.95rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--texte-doux);
 }
 
 /* Menu principal */
 .menu {
-    margin-top: 1rem;
-    background: var(--gris);
-    border-bottom: 4px solid var(--rouge);
+    width: 100%;
 }
 
 .menu ul {
@@ -167,155 +338,495 @@ img {
     list-style: none;
 }
 
-/* Rubriques côte à côte, qui passent à la ligne si l'écran est étroit */
 .menu > ul {
     display: flex;
     flex-wrap: wrap;
+    gap: 0.25rem;
 }
 
 .menu a {
     display: block;
-    padding: 0.6rem 0.9rem;
-    color: var(--creme);
+    padding: 0.45rem 0.8rem;
+    border-radius: 999px;
+    color: var(--texte);
+    font-weight: 600;
     text-decoration: none;
 }
 
-.menu a:hover,
-.menu a:focus-visible {
-    background: var(--rouge);
-    color: var(--creme);
+.menu a:hover {
+    background: var(--kraft-clair);
+    color: var(--texte);
 }
 
 /* Page en cours (marquée par assets/js/menu.js) et rubrique qui la contient */
 .menu a[aria-current="page"],
 .menu a.dans-la-rubrique {
     background: var(--rouge);
-    font-weight: bold;
+    color: var(--creme);
 }
 
-/* Sur téléphone, les sous-menus sont masqués : chaque page de rubrique
-   liste ses sous-pages (cartes, section 4). Voir la section 7 pour
-   les sous-menus déroulants sur écran large. */
+/* Sans JavaScript, sur téléphone : les sous-menus sont masqués, chaque
+   page de rubrique liste ses sous-pages (cartes). */
 .menu ul ul {
     display: none;
 }
 
+/* Bouton « Menu » (créé par menu.js) : trois traits qui deviennent une croix */
+.menu-bouton {
+    display: none;
+}
+
+@media (max-width: 59.99rem) {
+
+    .menu-repliable .menu-bouton {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        padding: 0.5rem 0.95rem;
+        border: 2px solid var(--rouge);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--rouge);
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .menu-bouton-icone,
+    .menu-bouton-icone::before,
+    .menu-bouton-icone::after {
+        display: block;
+        width: 1.1rem;
+        height: 2px;
+        background: currentColor;
+        border-radius: 2px;
+        transition: transform 0.25s, opacity 0.2s;
+    }
+
+    .menu-bouton-icone {
+        position: relative;
+    }
+
+    .menu-bouton-icone::before,
+    .menu-bouton-icone::after {
+        content: "";
+        position: absolute;
+        left: 0;
+    }
+
+    .menu-bouton-icone::before { top: -6px; }
+    .menu-bouton-icone::after { top: 6px; }
+
+    .menu-ouvert .menu-bouton-icone { background: transparent; }
+    .menu-ouvert .menu-bouton-icone::before { transform: translateY(6px) rotate(45deg); }
+    .menu-ouvert .menu-bouton-icone::after { transform: translateY(-6px) rotate(-45deg); }
+
+    /* Menu replié : masqué tant que le bouton n'est pas activé */
+    .menu-repliable .menu {
+        display: none;
+    }
+
+    /* Menu ouvert : un grand panneau sous l'en-tête, avec toutes les pages */
+    .menu-ouvert .menu {
+        display: block;
+        max-height: calc(100dvh - 5rem);
+        overflow-y: auto;
+        padding: 0.5rem 0 1.5rem;
+    }
+
+    .menu-ouvert .menu > ul {
+        flex-direction: column;
+        gap: 0.15rem;
+    }
+
+    .menu-ouvert .menu > ul > li > a {
+        padding: 0.55rem 0.9rem;
+        font-family: var(--police-titres);
+        font-weight: 400;
+        font-size: 1.45rem;
+    }
+
+    .menu-ouvert .menu ul ul {
+        display: block;
+        margin: 0 0 0.5rem 1rem;
+        padding-left: 0.5rem;
+        border-left: 2px dotted var(--olive);
+    }
+
+    /* La page ne défile pas derrière le menu ouvert */
+    body:has(.menu-ouvert) {
+        overflow: hidden;
+    }
+}
+
+@media (min-width: 37.5rem) {
+    .entete-soustitre {
+        display: block;
+    }
+
+    .entete-marque img {
+        width: 3.6rem;
+    }
+
+    .entete-titre {
+        font-size: 1.6rem;
+    }
+}
+
+/* Écran large : le menu à droite du titre, sous-menus déroulants */
+@media (min-width: 60rem) {
+
+    .entete {
+        flex-wrap: nowrap;
+    }
+
+    .menu {
+        width: auto;
+    }
+
+    .menu > ul {
+        flex-wrap: nowrap;
+    }
+
+    .menu > ul > li {
+        position: relative;
+    }
+
+    /* Petite flèche après le nom des rubriques qui ont un sous-menu */
+    .menu > ul > li:has(ul) > a::after {
+        content: "";
+        display: inline-block;
+        width: 0.4em;
+        height: 0.4em;
+        margin: 0 0 0.2em 0.45em;
+        border-right: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        transform: rotate(45deg);
+    }
+
+    .menu ul ul {
+        position: absolute;
+        top: calc(100% + 0.4rem);
+        left: 50%;
+        z-index: 5;
+        display: block;
+        min-width: 15rem;
+        padding: 0.5rem;
+        background: var(--nuage);
+        border: 1px solid rgba(151, 52, 37, 0.15);
+        border-radius: var(--arrondi);
+        box-shadow: var(--ombre-forte);
+        /* Masqué (mais animé à l'apparition) */
+        opacity: 0;
+        visibility: hidden;
+        transform: translate(-50%, -6px);
+        transition: opacity 0.18s, transform 0.18s, visibility 0.18s;
+    }
+
+    /* Pont invisible entre la rubrique et son sous-menu : la souris
+       peut descendre sans que le sous-menu ne se referme */
+    .menu ul ul::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: -0.6rem;
+        height: 0.6rem;
+    }
+
+    .menu ul ul a {
+        border-radius: var(--arrondi-petit);
+        font-weight: 500;
+    }
+
+    /* Le sous-menu apparaît au survol de la souris (:hover)
+       ou quand un de ses liens est sélectionné au clavier (:focus-within). */
+    .menu li:hover > ul,
+    .menu li:focus-within > ul {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, 0);
+    }
+}
+
 
 /* ---------------------------------------------------------------------
-   4. Contenu des pages
+   5. Mise en page du contenu
+   Le contenu de chaque page (<main>) est une grille à trois largeurs :
+     - le texte, au milieu, limité à --mesure pour rester agréable à lire ;
+     - les grilles (cartes, galeries, frise), plus larges (--largeur-max) ;
+     - « pleine largeur », d'un bord à l'autre de l'écran (bandeaux).
+   Chaque élément se place tout seul dans la bonne largeur selon son type
+   (voir plus bas). Pour élargir un autre élément : class="large" ou
+   class="pleine-largeur".
    --------------------------------------------------------------------- */
-
-/* Zone de contenu : une « feuille » crème encadrée de rouge, comme le bandeau 2015 */
 main {
-    width: calc(100% - 1rem);       /* toute la largeur, moins une petite marge sur les côtés */
-    max-width: var(--largeur-max);
-    margin: 1.5rem auto;
-    padding: 1rem 1.25rem 2rem;
-    background: var(--papier);
-    border: 6px solid var(--rouge);
+    --marge: 1.15rem;
+    flex: 1;                        /* occupe la hauteur restante : le pied de page reste en bas */
+    display: grid;
+    grid-template-columns:
+        [pleine-start] minmax(var(--marge), 1fr)
+        [large-start] minmax(0, calc((var(--largeur-max) - var(--mesure)) / 2))
+        [texte-start] min(var(--mesure), 100% - 2 * var(--marge)) [texte-end]
+        minmax(0, calc((var(--largeur-max) - var(--mesure)) / 2)) [large-end]
+        minmax(var(--marge), 1fr) [pleine-end];
+    align-content: start;
+    padding-bottom: 4rem;
 }
 
-h1 {
-    font-size: 2rem;
-    padding-bottom: 0.4rem;
-    border-bottom: 3px solid var(--olive);
+main > * {
+    grid-column: texte;
 }
 
-h2 {
-    font-size: 1.5rem;
-    margin-top: 2rem;
+main > .cartes,
+main > .galerie,
+main > .large,
+main > .tableau-defilant {
+    grid-column: large;
 }
 
-/* Paragraphe d'introduction */
+/* Un titre juste au-dessus d'une grille s'aligne sur elle */
+main > h2:has(+ .programme, + .videos, + .galerie, + .cartes) {
+    grid-column: large;
+}
+
+main > .pleine-largeur,
+main > .frise {
+    grid-column: pleine;
+}
+
+/* Bandeau de titre en haut des pages intérieures : le titre (h1) sur
+   un fond kraft, avec l'arabesque de l'affiche au-dessus et une lisière
+   de buissons en bas. Rien à ajouter dans les pages : c'est le premier
+   titre de <main> qui prend cette forme. */
+main > h1:first-child {
+    grid-column: pleine;
+    position: relative;
+    margin: 0 0 2.5rem;
+    padding: 3.2rem max(var(--marge), (100% - var(--mesure)) / 2) 4.2rem;
+    background:
+        url("../img/decor/lisiere.svg") left bottom / 160px 40px repeat-x,
+        var(--grain),
+        linear-gradient(var(--kraft-clair), var(--kraft));
+    background-size: 160px 40px, 220px 220px, auto;
+    text-align: center;
+}
+
+/* L'arabesque au-dessus du titre (dessin assets/img/decor/ornement-gris.svg ;
+   il existe aussi en olive : ornement-olive.svg) */
+main > h1:first-child::before {
+    content: "";
+    display: block;
+    width: 9rem;
+    height: 1.6rem;
+    margin: 0 auto 0.9rem;
+    background: url("../img/decor/ornement-gris.svg") center / contain no-repeat;
+}
+
+/* Paragraphe d'introduction, sous le titre */
 .chapo {
-    font-size: 1.2rem;
+    font-size: 1.22em;
+    line-height: 1.55;
+    color: var(--texte);
+}
+
+main > h1:first-child + .chapo {
+    margin-bottom: 1.5rem;
+}
+
+/* Petit texte (crédits, précisions) */
+.note {
+    font-size: 0.9rem;
+    color: var(--texte-doux);
 }
 
 /* Image avec légende */
 figure {
-    margin: 1.5rem 0;
+    margin: 2rem 0;
+}
+
+figure img {
+    display: block;
+    border-radius: var(--arrondi-petit);
 }
 
 figcaption {
+    margin-top: 0.6rem;
     font-size: 0.9rem;
-    font-style: italic;
+    color: var(--texte-doux);
 }
 
-/* Cartes : liste de liens vers les sous-pages d'une rubrique.
-   Elles se placent automatiquement sur une, deux ou trois colonnes
-   selon la largeur de l'écran (chaque carte fait au moins 14rem). */
+/* Bouton (un lien qui ressemble à un bouton) :
+   <a class="bouton" href="…">Texte</a> ; variante « bouton-contour ». */
+.bouton {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.75em 1.4em;
+    border: 2px solid var(--rouge);
+    border-radius: 999px;
+    background: var(--rouge);
+    color: var(--creme);
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s, transform 0.15s;
+}
+
+.bouton:hover {
+    background: var(--rouge-fonce);
+    border-color: var(--rouge-fonce);
+    color: var(--creme);
+    transform: translateY(-2px);
+}
+
+.bouton-contour {
+    background: transparent;
+    color: var(--rouge);
+}
+
+.bouton-contour:hover {
+    background: var(--rouge);
+    border-color: var(--rouge);
+}
+
+/* Petite étiquette (année, catégorie) */
+.etiquette {
+    display: inline-block;
+    padding: 0.2em 0.75em;
+    border-radius: 999px;
+    background: var(--moutarde);
+    color: var(--texte);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+
+/* ---------------------------------------------------------------------
+   6. Éléments de contenu
+   --------------------------------------------------------------------- */
+
+/* Cartes : liste de liens vers d'autres pages. Elles se placent
+   automatiquement sur une à quatre colonnes selon la largeur de l'écran
+   (chaque carte fait au moins 15rem). */
 .cartes {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
-    gap: 1rem;
-    margin: 1rem 0;
+    grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+    gap: 1.25rem;
+    margin: 1rem 0 2rem;
     padding: 0;
     list-style: none;
 }
 
 .cartes a {
-    display: block;
+    display: flex;
+    flex-direction: column;
     height: 100%;
-    padding: 1rem;
-    background: var(--creme);
-    border: 2px solid var(--olive);
-    border-left: 6px solid var(--rouge);
+    overflow: hidden;
+    padding: 1.25rem 1.25rem 1.4rem;
+    background: var(--nuage);
+    border: 1px solid rgba(111, 100, 48, 0.25);
+    border-radius: var(--arrondi);
+    box-shadow: var(--ombre);
     color: var(--texte);
     text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.cartes a:hover,
-.cartes a:focus-visible {
-    border-color: var(--rouge);
+.cartes a:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--ombre-forte);
 }
 
 .carte-titre {
     display: block;
     font-family: var(--police-titres);
-    font-size: 1.25rem;
-    font-weight: bold;
+    font-size: 1.45rem;
+    line-height: 1.15;
     color: var(--rouge);
+}
+
+/* Petite flèche après le titre, qui avance au survol */
+.carte-titre::after {
+    content: "→";
+    margin-left: 0.3em;
+    font-family: var(--police-texte);
+    font-weight: 700;
+    display: inline-block;
+    transition: transform 0.2s;
+}
+
+.cartes a:hover .carte-titre::after {
+    transform: translateX(4px);
 }
 
 .carte-texte {
     display: block;
-    margin-top: 0.3rem;
+    margin-top: 0.4rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--texte-doux);
 }
 
-
-/* Cartes avec image (pages Photos, La Java…) : l'image en haut, recadrée */
+/* Cartes avec image : l'image en haut, d'un bord à l'autre, recadrée */
 .cartes img {
     display: block;
-    width: 100%;
+    width: calc(100% + 2.5rem);
+    max-width: none;
+    margin: -1.25rem -1.25rem 1rem;
     aspect-ratio: 4 / 3;
     object-fit: cover;              /* recadre l'image pour remplir le cadre sans la déformer */
-    margin-bottom: 0.6rem;
+    transition: transform 0.4s;
 }
 
-/* Variante pour les affiches : l'image entière, sans recadrage */
+.cartes a:hover img {
+    transform: scale(1.04);
+}
+
+/* Variante pour les affiches : l'image entière, sans recadrage, sur fond
+   kraft ; au survol, l'affiche penche un peu, comme punaisée au mur */
 .cartes-affiches img {
     aspect-ratio: 3 / 4;
     object-fit: contain;
-    background: var(--kraft);
+    padding: 1rem;
+    background: var(--grain) var(--kraft-clair);
+    background-size: 220px 220px;
+}
+
+.cartes-affiches a:hover img {
+    transform: rotate(-2deg) scale(1.03);
 }
 
 /* Tableaux (tarifs…) */
 table {
     width: 100%;
-    border-collapse: collapse;
-    margin: 1rem 0;
+    margin: 1rem 0 2rem;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--nuage);
+    border: 1px solid rgba(111, 100, 48, 0.3);
+    border-radius: var(--arrondi-petit);
+    overflow: hidden;
 }
 
 th,
 td {
-    padding: 0.5rem 0.75rem;
-    border: 1px solid var(--olive);
+    padding: 0.65rem 0.9rem;
+    border-bottom: 1px solid rgba(111, 100, 48, 0.2);
     text-align: left;
     vertical-align: top;
 }
 
+tr:last-child > td {
+    border-bottom: 0;
+}
+
 th {
-    background: var(--kraft);
+    background: var(--kraft-clair);
+    font-weight: 700;
 }
 
 /* Sur téléphone, un tableau trop large défile horizontalement dans son cadre */
@@ -323,14 +834,16 @@ th {
     overflow-x: auto;
 }
 
-/* Vidéo intégrée (YouTube, Vimeo, Dailymotion) : toujours au format 16/9,
+/* Vidéo intégrée (YouTube, Vimeo, Dailymotion…) : toujours au format 16/9,
    sur toute la largeur disponible. */
 .video {
     aspect-ratio: 16 / 9;
     width: 100%;
-    max-width: 40rem;
-    margin: 0.75rem 0 1.5rem;
+    margin: 0.75rem 0 1.25rem;
+    overflow: hidden;
+    border-radius: var(--arrondi-petit);
     background: var(--texte);
+    box-shadow: var(--ombre);
 }
 
 .video iframe,
@@ -344,54 +857,131 @@ th {
 /* Vidéos hébergées sur le site (dossier assets/video/), filmées au format 4:3 d'époque */
 .video-4-3 {
     aspect-ratio: 4 / 3;
-    max-width: 34rem;
+    max-width: 36rem;
 }
 
 /* Lien direct sous chaque vidéo, utile si le lecteur intégré ne s'affiche pas */
 .video-lien {
-    margin: -1rem 0 1.5rem;
+    margin: -0.5rem 0 2rem;
     font-size: 0.9rem;
 }
 
 /* Lecteur audio */
 audio {
     width: 100%;
-    max-width: 40rem;
+    margin: 0.5rem 0 1.5rem;
 }
 
-/* Fiche d'artiste (Programmation 2015) : photo à gauche, texte à droite,
-   l'un sous l'autre sur téléphone (voir section 7). */
+/* Fiche d'artiste (Programmation 2015) : photo et texte dans un encadré,
+   l'un sous l'autre sur téléphone, côte à côte sur ordinateur. */
 .artiste {
-    margin: 1.5rem 0 2rem;
-    padding-top: 1.5rem;
-    border-top: 2px dotted var(--olive);
+    margin: 0 0 1.5rem;
+    padding: 1.25rem;
+    background: var(--nuage);
+    border: 1px solid rgba(111, 100, 48, 0.25);
+    border-radius: var(--arrondi);
+    box-shadow: var(--ombre);
 }
 
 .artiste h3 {
-    margin: 0 0 0.3rem;
+    margin: 0 0 0.2rem;
+    font-family: var(--police-titres);
+    font-weight: 400;
+    font-size: 1.6rem;
+    color: var(--rouge);
 }
 
 .artiste img {
     display: block;
-    max-width: 18rem;
-    margin-bottom: 0.75rem;
+    width: 100%;
+    margin-bottom: 1rem;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--arrondi-petit);
 }
 
 .artiste-style {
-    margin: 0;
-    font-style: italic;
+    margin: 0 0 0.6rem;
+    color: var(--texte-doux);
+    font-weight: 600;
+}
+
+.artiste .video-lien {
+    margin-bottom: 0;
+}
+
+@media (min-width: 50rem) {
+    .artiste {
+        display: grid;
+        /* minmax(0, 1fr) : la colonne de droite ne déborde jamais, même avec une vidéo */
+        grid-template-columns: 14rem minmax(0, 1fr);
+        column-gap: 1.5rem;
+        align-items: start;
+    }
+
+    .artiste img {
+        grid-row: span 6;           /* la photo occupe toute la hauteur de la fiche */
+        margin: 0;
+    }
+
+    /* Tout le reste (nom, style, liens, vidéo) dans la colonne de droite */
+    .artiste > :not(img) {
+        grid-column: 2;
+    }
 }
 
 /* Affiches de soirées (L'association) : taille limitée pour rester lisible */
 .affiche {
-    max-width: 24rem;
+    max-width: min(24rem, 100%);
+    box-shadow: var(--ombre-forte);
 }
 
-/* Sommaire en début de page (liens vers les parties de la page) */
+/* Sommaire en début de page : les parties de la page, en pastilles.
+   <nav class="sommaire" aria-label="Sur cette page">
+       <p class="sommaire-titre">Sur cette page</p>
+       <ul><li><a href="#…">…</a></li>…</ul>
+   </nav> */
 .sommaire {
-    padding: 0.75rem 1rem;
-    background: var(--creme);
-    border-left: 6px solid var(--olive);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin: 0 0 1.5rem;
+}
+
+.sommaire-titre {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--texte-doux);
+}
+
+.sommaire ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sommaire a {
+    display: inline-block;
+    padding: 0.3em 0.9em;
+    border: 1.5px solid rgba(151, 52, 37, 0.35);
+    border-radius: 999px;
+    background: var(--nuage);
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.sommaire a:hover {
+    border-color: var(--rouge);
+    background: var(--rouge);
+    color: var(--creme);
 }
 
 /* Texte à compléter par le mainteneur : très visible, pour ne pas l'oublier */
@@ -401,11 +991,6 @@ audio {
     font-weight: bold;
 }
 
-/* Petit texte (crédits, précisions) */
-.note {
-    font-size: 0.9rem;
-}
-
 /* Formulaire de contact (contact.html) : une étiquette au-dessus de chaque champ */
 .formulaire {
     max-width: 40rem;
@@ -413,8 +998,8 @@ audio {
 
 .formulaire label {
     display: block;
-    margin: 1rem 0 0.25rem;
-    font-weight: bold;
+    margin: 1.1rem 0 0.3rem;
+    font-weight: 700;
 }
 
 .formulaire label .note {
@@ -424,11 +1009,18 @@ audio {
 .formulaire input,
 .formulaire textarea {
     width: 100%;
-    padding: 0.5rem;
-    border: 2px solid var(--olive);
+    padding: 0.7rem 0.85rem;
+    border: 2px solid rgba(111, 100, 48, 0.45);
+    border-radius: var(--arrondi-petit);
     background: #fff;
     color: var(--texte);
     font: inherit;
+    transition: border-color 0.15s;
+}
+
+.formulaire input:hover,
+.formulaire textarea:hover {
+    border-color: var(--olive-fonce);
 }
 
 .formulaire textarea {
@@ -436,24 +1028,27 @@ audio {
 }
 
 .formulaire input:focus-visible,
-.formulaire textarea:focus-visible,
-.formulaire button:focus-visible {
-    outline: 3px solid var(--rouge);
-    outline-offset: 2px;
+.formulaire textarea:focus-visible {
+    border-color: var(--rouge);
+    outline-offset: 1px;
 }
 
 .formulaire button {
-    padding: 0.6rem 1.5rem;
+    margin-top: 1.25rem;
+    padding: 0.8rem 1.8rem;
     border: 0;
+    border-radius: 999px;
     background: var(--rouge);
     color: var(--creme);
     font: inherit;
-    font-weight: bold;
+    font-weight: 700;
     cursor: pointer;
+    transition: background 0.15s, transform 0.15s;
 }
 
 .formulaire button:hover {
     background: var(--rouge-fonce);
+    transform: translateY(-2px);
 }
 
 /* Champ piège anti-robots : placé hors de l'écran (et non « display: none »,
@@ -467,9 +1062,10 @@ audio {
    l'adresse (#envoye, #erreur-saisie, #erreur-envoi, grâce à :target) */
 .alerte {
     display: none;
-    padding: 0.75rem 1rem;
+    padding: 0.9rem 1.1rem;
     border-left: 6px solid;
-    font-weight: bold;
+    border-radius: 0 var(--arrondi-petit) var(--arrondi-petit) 0;
+    font-weight: 700;
 }
 
 .alerte:target {
@@ -488,27 +1084,31 @@ audio {
 
 
 /* ---------------------------------------------------------------------
-   5. Galeries photos
+   7. Galeries photos
    Une grille de vignettes ; un clic ouvre la photo en grand.
-   Les vignettes s'adaptent à la largeur de l'écran (au moins 9rem chacune).
+   Les vignettes s'adaptent à la largeur de l'écran.
    --------------------------------------------------------------------- */
 .galerie {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
-    gap: 0.5rem;
-    margin: 1rem 0 2rem;
+    gap: 0.6rem;
+    margin: 1rem 0 2.5rem;
     padding: 0;
     list-style: none;
 }
 
-.galerie a {
-    display: block;
-    border: 2px solid var(--olive);
+@media (min-width: 50rem) {
+    .galerie {
+        grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+        gap: 0.8rem;
+    }
 }
 
-.galerie a:hover,
-.galerie a:focus-visible {
-    border-color: var(--rouge);
+.galerie a {
+    display: block;
+    overflow: hidden;
+    border-radius: var(--arrondi-petit);
+    box-shadow: var(--ombre);
 }
 
 .galerie img {
@@ -516,13 +1116,20 @@ audio {
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
+    transition: transform 0.35s, filter 0.35s;
+}
+
+.galerie a:hover img {
+    transform: scale(1.06);
+    filter: saturate(1.15);
 }
 
 /* Variante pour les affiches et dessins : image entière, sans recadrage */
 .galerie-entiere img {
     aspect-ratio: 3 / 4;
     object-fit: contain;
-    background: var(--creme);
+    padding: 0.5rem;
+    background: var(--kraft-clair);
 }
 
 /* Visionneuse : la photo en grand, par-dessus la page, avec les boutons
@@ -537,13 +1144,13 @@ audio {
     margin: 0;
     padding: 0;
     border: 0;
-    background: rgba(20, 15, 10, 0.97);
+    background: rgba(28, 22, 18, 0.97);
     color: var(--creme);
 }
 
 /* Fond derrière la visionneuse (le navigateur en ajoute un, gris clair par défaut) */
 .visionneuse::backdrop {
-    background: rgb(20, 15, 10);
+    background: rgb(28, 22, 18);
 }
 
 .visionneuse[open] {
@@ -573,6 +1180,7 @@ body:has(.visionneuse[open]) {
     max-width: 100%;
     max-height: calc(100% - 2.5rem);  /* place pour la légende */
     object-fit: contain;
+    border-radius: 4px;
     transition: opacity 0.2s;
 }
 
@@ -582,30 +1190,34 @@ body:has(.visionneuse[open]) {
 }
 
 .visionneuse-legende {
-    margin-top: 0.5rem;
+    margin-top: 0.6rem;
     font-size: 0.95rem;
-    font-style: normal;
     text-align: center;
+    color: var(--creme);
 }
 
 /* Boutons ronds, semi-transparents, bien visibles sur toutes les photos */
 .visionneuse-bouton {
     position: absolute;
+    display: grid;
+    place-items: center;
     width: 3rem;
     height: 3rem;
-    padding: 0;
-    border: 2px solid var(--creme);
+    padding: 0 0 0.2rem;
+    border: 2px solid rgba(252, 251, 234, 0.8);
     border-radius: 50%;
-    background: rgba(0, 0, 0, 0.55);
+    background: rgba(0, 0, 0, 0.45);
     color: var(--creme);
     font-size: 2rem;
     line-height: 1;
     cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
 }
 
 .visionneuse-bouton:hover,
 .visionneuse-bouton:focus-visible {
     background: var(--rouge);
+    border-color: var(--rouge);
     outline: none;
 }
 
@@ -630,18 +1242,689 @@ body:has(.visionneuse[open]) {
     right: 0.5rem;
 }
 
+@media (min-width: 50rem) {
+    /* De la place à gauche et à droite pour les boutons ‹ et ›,
+       qui ne recouvrent ainsi pas la photo */
+    .visionneuse-cadre {
+        padding: 1rem 4.5rem;
+    }
+
+    .visionneuse-precedente { left: 1rem; }
+    .visionneuse-suivante { right: 1rem; }
+    .visionneuse-fermer { top: 1rem; right: 1rem; }
+}
+
 
 /* ---------------------------------------------------------------------
-   6. Pied de page
+   8. Page d'accueil
    --------------------------------------------------------------------- */
 
+/* 8.1 Grand visuel d'ouverture (« la une ») :
+   le titre à gauche, le cochon canon à droite, sur un ciel avec des
+   nuages, un chapiteau et des buissons en bas. */
+.une {
+    grid-column: pleine;
+    position: relative;
+    display: grid;
+    align-items: center;
+    overflow: hidden;
+    margin-bottom: 3rem;
+    padding: 2rem max(var(--marge), (100% - var(--largeur-max)) / 2) 0;
+    background:
+        radial-gradient(ellipse 60% 55% at 72% 45%, var(--ciel) 0 60%, transparent 61%),
+        var(--grain),
+        linear-gradient(var(--fond), var(--kraft-clair));
+    background-size: auto, 220px 220px, auto;
+}
+
+/* Arrière-plan : la lisière de buissons en bas (assets/img/decor/buissons.svg)
+   et le chapiteau, à gauche du canon comme sur l'affiche */
+.une-decor {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 1;
+    width: 100%;
+    height: clamp(4.5rem, 12vw, 9rem);
+    object-fit: cover;
+    object-position: center bottom;
+    pointer-events: none;
+}
+
+.une-chapiteau {
+    position: absolute;
+    bottom: clamp(1.5rem, 4vw, 3rem);
+    left: 44%;
+    z-index: 0;
+    width: clamp(7rem, 15vw, 13rem);
+    pointer-events: none;
+}
+
+/* Deux nuages qui dérivent lentement (assets/img/decor/nuage.svg) */
+.nuage-anime {
+    position: absolute;
+    pointer-events: none;
+}
+
+.nuage-1 {
+    top: 9%;
+    left: 52%;
+    width: clamp(6rem, 12vw, 11rem);
+}
+
+.nuage-2 {
+    top: 26%;
+    right: 3%;
+    width: clamp(4rem, 8vw, 7rem);
+    opacity: 0.9;
+}
+
+.une-texte {
+    position: relative;             /* au-dessus du décor */
+    z-index: 3;
+    padding: 1rem 0 2rem;
+}
+
+.une-surtitre {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0 0 0.75rem;
+    font-family: var(--police-titres);
+    font-size: 1.2rem;
+    color: var(--rouge);
+}
+
+/* L'arabesque de part et d'autre de « 1998 – 2015 » */
+.une-surtitre::before,
+.une-surtitre::after {
+    content: "";
+    width: 3.5rem;
+    height: 1rem;
+    background: url("../img/decor/ornement-gris.svg") center / contain no-repeat;
+}
+
+/* Le titre, en deux couleurs comme sur l'affiche */
+.une h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(3rem, 1.6rem + 6.5vw, 6.2rem);
+    line-height: 0.95;
+    color: var(--gris);
+}
+
+.une h1 .rouge {
+    color: var(--rouge);
+}
+
+.une h1 .petit {
+    display: block;
+    font-size: 0.5em;
+    line-height: 1.3;
+}
+
+.une-chapo {
+    max-width: 30rem;
+    margin-bottom: 1.6rem;
+    font-size: 1.18em;
+    line-height: 1.5;
+}
+
+.une-boutons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+/* La scène du cochon canon (dessin SVG dans index.html) */
+.une-scene {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 30rem);
+    margin: -1rem auto 0;
+}
+
+.une-scene svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+@media (min-width: 56rem) {
+    .une {
+        grid-template-columns: 1fr 1fr;
+        min-height: min(44rem, 88vh);
+        padding-top: 0;
+    }
+
+    .une-texte {
+        padding-bottom: 9rem;
+    }
+
+    .une-scene {
+        align-self: end;
+        width: 100%;
+        max-width: 31rem;
+        margin: 2rem 0 0 auto;
+    }
+}
+
+/* 8.2 Bloc en deux colonnes : texte d'un côté, image encadrée de l'autre */
+.duo {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+    margin: 1rem 0 2rem;
+}
+
+@media (min-width: 56rem) {
+    .duo {
+        grid-template-columns: 1.1fr 1fr;
+        gap: 3.5rem;
+    }
+}
+
+.duo h2 {
+    margin-top: 0;
+}
+
+/* Image dans un double cadre rouge, comme l'affiche */
+.cadre-affiche {
+    margin: 0;
+    padding: 0.6rem;
+    background: var(--nuage);
+    border: 3px solid var(--rouge);
+    outline: 1px solid var(--rouge);
+    outline-offset: 4px;
+    border-radius: 2px;
+    transform: rotate(1.2deg);
+    box-shadow: var(--ombre-forte);
+}
+
+.cadre-affiche img {
+    width: 100%;
+    border-radius: 0;
+}
+
+.cadre-affiche figcaption {
+    padding: 0 0.2rem;
+}
+
+/* 8.3 Titre de section centré, avec l'arabesque en dessous */
+.titre-section {
+    text-align: center;
+}
+
+.titre-section::after {
+    content: "";
+    display: block;
+    width: 8rem;
+    height: 1.4rem;
+    margin: 0.5rem auto 0;
+    background: url("../img/decor/ornement-olive.svg") center / contain no-repeat;
+}
+
+.intro-section {
+    max-width: 36rem;
+    margin: 0 auto 1.5rem;
+    text-align: center;
+    color: var(--texte-doux);
+}
+
+/* 8.4 Frise des affiches : une rangée qui défile horizontalement
+   (au doigt, à la molette avec Maj, ou avec la barre de défilement) */
+.frise {
+    display: flex;
+    gap: 1.25rem;
+    margin: 1rem 0 3rem;
+    padding: 1rem var(--marge) 1.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--marge);
+    list-style: none;
+    scrollbar-color: var(--olive) transparent;
+}
+
+@media (min-width: 80rem) {
+    .frise {
+        padding-left: calc((100% - var(--largeur-max)) / 2);
+        padding-right: calc((100% - var(--largeur-max)) / 2);
+        scroll-padding: 0 calc((100% - var(--largeur-max)) / 2);
+    }
+}
+
+.frise li {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+}
+
+.frise a {
+    display: block;
+    color: var(--texte);
+    text-decoration: none;
+}
+
+.frise img {
+    display: block;
+    width: auto;
+    height: 17rem;
+    border-radius: 3px;
+    box-shadow: var(--ombre-forte);
+    transition: transform 0.25s;
+}
+
+/* Au survol, l'affiche penche, comme punaisée au mur */
+.frise li:nth-child(odd) a:hover img { transform: rotate(-2deg) translateY(-4px); }
+.frise li:nth-child(even) a:hover img { transform: rotate(2deg) translateY(-4px); }
+
+.frise-annee {
+    display: block;
+    margin-top: 0.8rem;
+    font-family: var(--police-titres);
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--rouge);
+}
+
+.frise-texte {
+    font-size: 0.85rem;
+    color: var(--texte-doux);
+}
+
+/* 8.5 Bandeau sombre de fin (« Clap de fin ») */
+.bandeau-sombre {
+    grid-column: pleine;
+    margin: 2rem 0 0;
+    padding: 4rem max(var(--marge), (100% - var(--mesure)) / 2);
+    background: var(--grain) var(--gris);
+    background-size: 220px 220px;
+    color: var(--creme);
+    text-align: center;
+}
+
+.bandeau-sombre h2 {
+    margin-top: 0;
+    color: var(--moutarde);
+}
+
+.bandeau-sombre p {
+    font-size: 1.12em;
+}
+
+.bandeau-sombre a:not(.bouton) {
+    color: var(--creme);
+}
+
+.bandeau-sombre .bouton {
+    border-color: var(--moutarde);
+    background: var(--moutarde);
+    color: var(--texte);
+}
+
+.bandeau-sombre .bouton:hover {
+    border-color: var(--creme);
+    background: var(--creme);
+}
+
+/* Sur l'accueil, le bandeau sombre touche le pied de page */
+main:has(> .bandeau-sombre:last-child) {
+    padding-bottom: 0;
+}
+
+
+/* ---------------------------------------------------------------------
+   8 bis. Éléments des pages intérieures
+   --------------------------------------------------------------------- */
+
+/* Chiffres clés, présentés comme des tickets de cirque (page La Java) :
+   <ul class="chiffres"><li><strong>10</strong> éditions</li>…</ul> */
+.chiffres {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 1.25rem;
+    margin: 0.5rem 0 1rem;
+    padding: 0;
+    list-style: none;
+}
+
+.chiffres li {
+    padding: 1rem 0.75rem;
+    background: var(--nuage);
+    border: 2px solid var(--rouge);
+    outline: 1px solid var(--rouge);
+    outline-offset: 3px;
+    border-radius: 2px;
+    font-size: 0.92rem;
+    line-height: 1.35;
+    color: var(--texte-doux);
+    text-align: center;
+}
+
+.chiffres strong {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-family: var(--police-titres);
+    font-size: 2.3rem;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--rouge);
+}
+
+/* Repères : les grandes dates, sur une ligne de temps.
+   Verticale sur téléphone, horizontale sur ordinateur.
+   <ol class="reperes"><li><span class="reperes-annee">1995</span> Texte</li>…</ol> */
+.reperes {
+    margin: 1rem 0 2rem 0.5rem;
+    padding: 0 0 0 1.6rem;
+    border-left: 3px dotted var(--olive);
+    list-style: none;
+}
+
+.reperes li {
+    position: relative;
+    margin-bottom: 1.25rem;
+    font-size: 0.95rem;
+    line-height: 1.45;
+}
+
+/* Le point sur la ligne : rouge et moutarde, comme le chapiteau */
+.reperes li::before {
+    content: "";
+    position: absolute;
+    left: calc(-1.6rem - 10px);
+    top: 0.35rem;
+    width: 17px;
+    height: 17px;
+    border: 3px solid var(--rouge);
+    border-radius: 50%;
+    background: var(--moutarde);
+}
+
+.reperes-annee {
+    display: block;
+    font-family: var(--police-titres);
+    font-size: 1.5rem;
+    line-height: 1.1;
+    color: var(--rouge);
+}
+
+@media (min-width: 56rem) {
+    main > .reperes {
+        grid-column: large;
+    }
+
+    .reperes {
+        position: relative;
+        display: grid;
+        grid-auto-columns: 1fr;
+        grid-auto-flow: column;
+        gap: 1.25rem;
+        margin-left: 0;
+        padding: 2.2rem 0 0;
+        border-left: 0;
+    }
+
+    /* La ligne de temps, en haut */
+    .reperes::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 7px;
+        border-top: 3px dotted var(--olive);
+    }
+
+    .reperes li::before {
+        left: 0;
+        top: -2.2rem;
+    }
+}
+
+/* Chronologie : une suite d'événements datés, avec leur affiche à côté.
+   <ol class="chronologie">
+       <li>
+           <div>
+               <p class="chronologie-date">Samedi 25 mai 2024 · MJC de Bégard</p>
+               <h3>Titre</h3>
+               <p>Texte…</p>
+           </div>
+           <img class="affiche" …>
+       </li>
+   </ol> */
+.chronologie {
+    margin: 1rem 0 2rem;
+    padding: 0;
+    list-style: none;
+}
+
+.chronologie > li {
+    display: grid;
+    gap: 1rem 1.75rem;
+    padding: 1.75rem 0;
+    border-top: 1px dashed rgba(111, 100, 48, 0.5);
+}
+
+.chronologie > li:first-child {
+    border-top: 0;
+}
+
+.chronologie h3 {
+    margin: 0.5rem 0 0.5rem;
+}
+
+.chronologie-date {
+    display: inline-block;
+    margin: 0;
+    padding: 0.2em 0.8em;
+    border-radius: 999px;
+    background: var(--moutarde);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--texte);
+}
+
+.chronologie .affiche {
+    display: block;
+    width: 100%;
+    max-width: 18rem;
+    border-radius: 4px;
+}
+
+@media (min-width: 40rem) {
+    .chronologie > li:has(> .affiche) {
+        grid-template-columns: minmax(0, 1fr) 12rem;
+        align-items: start;
+    }
+
+    .chronologie .affiche {
+        transform: rotate(1.5deg);
+        transition: transform 0.25s;
+    }
+
+    .chronologie > li:nth-child(even) .affiche {
+        transform: rotate(-1.5deg);
+    }
+
+    .chronologie .affiche:hover {
+        transform: none;
+    }
+}
+
+/* Programme : les fiches d'artistes d'une journée, en grille de cartes
+   (Programmation 2015). <div class="programme"><section class="artiste">…</div> */
+main > .programme {
+    grid-column: large;
+}
+
+.programme {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr));
+    gap: 1.25rem;
+    align-items: start;
+    margin: 0 0 1rem;
+}
+
+.programme .artiste {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0 0 1.25rem;
+    overflow: hidden;
+}
+
+.programme .artiste > * {
+    margin-left: 1.25rem;
+    margin-right: 1.25rem;
+}
+
+.programme .artiste > img {
+    width: 100%;
+    margin: 0 0 1rem;
+    aspect-ratio: 4 / 3;
+    border-radius: 0;
+}
+
+.programme .artiste > :first-child:not(img) {
+    margin-top: 1.25rem;
+}
+
+.programme .artiste .video {
+    width: auto;
+    margin-top: 0.5rem;
+    margin-bottom: 0.6rem;
+    box-shadow: none;
+}
+
+.programme .artiste .video-lien {
+    margin-top: 0;
+}
+
+/* Vidéos : une grille de cartes, chacune avec son titre, la vidéo et le lien
+   de téléchargement. <div class="videos"><article class="video-carte">…</div> */
+main > .videos {
+    grid-column: large;
+}
+
+.videos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(21rem, 100%), 1fr));
+    gap: 1.25rem;
+    align-items: start;
+    margin: 0 0 1rem;
+}
+
+.video-carte {
+    padding: 1rem 1rem 1.1rem;
+    background: var(--nuage);
+    border: 1px solid rgba(111, 100, 48, 0.25);
+    border-radius: var(--arrondi);
+    box-shadow: var(--ombre);
+}
+
+.video-carte h3 {
+    margin: 0.1rem 0 0.7rem;
+    font-size: 1.1rem;
+}
+
+.video-carte .video {
+    max-width: none;
+    margin: 0 0 0.7rem;
+    box-shadow: none;
+}
+
+.video-carte .video-lien,
+.video-carte p:last-child {
+    margin: 0;
+}
+
+/* Navigation entre les années (pages photos-AAAA.html) */
+main > .annees {
+    grid-column: large;
+}
+
+.annees {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px dashed rgba(111, 100, 48, 0.5);
+}
+
+.annees > :last-child {
+    justify-self: end;
+}
+
+.annees-toutes {
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Page introuvable : le cochon canon a raté sa cible */
+.cochon-perdu {
+    display: block;
+    width: min(14rem, 60%);
+    margin: 0 auto 1.5rem;
+    transform: rotate(165deg);
+    animation: tournoie 6s ease-in-out infinite;
+}
+
+@keyframes tournoie {
+    0%, 100% { transform: rotate(165deg) translateY(0); }
+    50% { transform: rotate(150deg) translateY(10px); }
+}
+
+
+/* ---------------------------------------------------------------------
+   9. Pied de page
+   Une lisière de buissons et un chapiteau au-dessus d'un bandeau
+   anthracite (dessins de assets/img/decor/).
+   --------------------------------------------------------------------- */
 .pied {
-    padding: 1.5rem 1rem;
-    background: var(--gris);
-    border-top: 4px solid var(--rouge);
+    position: relative;
+    margin-top: 4.5rem;
+    padding: 2rem 1rem 2.25rem;
+    background: var(--grain) var(--gris);
+    background-size: 220px 220px;
     color: var(--creme);
     text-align: center;
     font-size: 0.95rem;
+}
+
+/* Lisière de buissons et chapiteau, posés sur le haut du pied de page */
+.pied::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(100% - 1px);
+    height: 4.5rem;
+    background:
+        url("../img/decor/chapiteau.svg") 50% 100% / 4.5rem 4.5rem no-repeat,
+        url("../img/decor/lisiere.svg") 0 100% / 160px 40px repeat-x;
+    pointer-events: none;
+}
+
+/* Bandeau sombre de l'accueil juste au-dessus : buissons posés dessus, sans marge */
+main:has(> .bandeau-sombre:last-child) + .pied {
+    margin-top: 0;
+    border-top: 1px solid rgba(252, 251, 234, 0.12);
+}
+
+main:has(> .bandeau-sombre:last-child) + .pied::before {
+    display: none;
+}
+
+.pied p {
+    margin: 0 auto 0.5rem;
+    max-width: 36rem;
+}
+
+.pied strong {
+    font-family: var(--police-titres);
+    font-weight: 400;
+    font-size: 1.2rem;
+    color: var(--moutarde);
 }
 
 .pied a {
@@ -649,107 +1932,116 @@ body:has(.visionneuse[open]) {
 }
 
 .pied a:hover {
-    color: var(--kraft);
+    color: var(--moutarde);
 }
 
-/* Liens du pied de page, côte à côte, séparés par un point */
+/* Liens du pied de page, côte à côte */
 .pied-liens {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.5rem 1.5rem;
-    margin: 0.5rem 0 0;
+    margin: 0.75rem 0 0;
     padding: 0;
     list-style: none;
 }
 
 
 /* ---------------------------------------------------------------------
-   7. Écrans larges (à partir de 50rem, soit environ 800 pixels)
+   10. Animations (page d'accueil)
+   - Le cochon sort du canon au chargement de la page, puis flotte.
+   - Le jet de la fusée s'allume et scintille.
+   - Les nuages dérivent lentement.
+   Les visiteurs qui ont demandé « moins d'animations » dans les
+   réglages de leur appareil voient la scène immobile (fin du fichier).
    --------------------------------------------------------------------- */
-@media (min-width: 50rem) {
 
-    .entete-marque img {
-        width: 7.5rem;              /* logo en taille normale */
+/* Les éléments du dessin SVG pivotent autour de leur propre centre */
+.une-scene .cochon-vol,
+.une-scene .cochon-flotte,
+.une-scene .nuage {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.une-scene .cochon-vol {
+    animation: decollage 1.5s cubic-bezier(0.2, 0.8, 0.25, 1) 0.3s both;
+}
+
+.une-scene .cochon-flotte {
+    animation: flotte 4s ease-in-out 1.8s infinite;
+}
+
+/* Le jet part de la bouche du canon (origine du groupe) */
+.une-scene .jet {
+    animation: jet 1.5s cubic-bezier(0.2, 0.8, 0.25, 1) 0.3s both;
+}
+
+.une-scene .jet-rayons {
+    animation: scintille 0.9s ease-in-out 1.8s infinite alternate;
+}
+
+.une-scene .canon {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: recul 0.5s ease-out 0.3s both;
+}
+
+.une .nuage-anime {
+    animation: derive 40s ease-in-out infinite alternate;
+}
+
+.une .nuage-anime:nth-of-type(2) {
+    animation-duration: 55s;
+    animation-direction: alternate-reverse;
+}
+
+@keyframes decollage {
+    0% {
+        transform: translate(85px, 185px) scale(0.3) rotate(8deg);
+        opacity: 0;
     }
-
-    .entete-titre {
-        font-size: 2.6rem;
+    12% {
+        opacity: 1;
     }
-
-    main {
-        padding: 1.5rem 2.5rem 2.5rem;
+    100% {
+        transform: none;
     }
+}
 
-    /* Fiche d'artiste : photo à gauche (16rem), texte à droite */
-    .artiste {
-        display: grid;
-        /* minmax(0, 1fr) : la colonne de droite ne déborde jamais, même avec une vidéo */
-        grid-template-columns: 16rem minmax(0, 1fr);
-        column-gap: 1.5rem;
-        align-items: start;
-    }
+@keyframes flotte {
+    0%, 100% { transform: translate(0, 0) rotate(0); }
+    50% { transform: translate(-4px, -9px) rotate(-1.5deg); }
+}
 
-    .artiste img {
-        grid-row: span 4;           /* la photo occupe toute la hauteur de la fiche */
-        width: 100%;                /* la photo ne dépasse pas sa colonne */
-    }
+@keyframes jet {
+    from { transform: scaleY(0); opacity: 0; }
+    to { transform: none; opacity: 1; }
+}
 
-    /* Tout le reste (nom, style, liens, vidéo) dans la colonne de droite */
-    .artiste > :not(img) {
-        grid-column: 2;
-    }
+@keyframes scintille {
+    from { opacity: 0.55; }
+    to { opacity: 1; }
+}
 
-    /* Galerie : vignettes un peu plus grandes */
-    .galerie {
-        grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
-    }
+@keyframes recul {
+    0% { transform: none; }
+    30% { transform: translate(4px, 6px) scale(1.03, 0.96); }
+    100% { transform: none; }
+}
 
-    /* Visionneuse : de la place à gauche et à droite pour les boutons ‹ et ›,
-       qui ne recouvrent ainsi pas la photo */
-    .visionneuse-cadre {
-        padding: 1rem 4.5rem;
-    }
+@keyframes derive {
+    from { transform: translateX(-3vw); }
+    to { transform: translateX(3vw); }
+}
 
-    .visionneuse-precedente {
-        left: 1rem;
-    }
-
-    .visionneuse-suivante {
-        right: 1rem;
-    }
-
-    .visionneuse-fermer {
-        top: 1rem;
-        right: 1rem;
-    }
-
-    /* Sous-menus déroulants : chaque rubrique sert de repère
-       pour positionner son sous-menu juste en dessous. */
-    .menu > ul > li {
-        position: relative;
-    }
-
-    /* Petite flèche après le nom des rubriques qui ont un sous-menu */
-    .menu > ul > li:has(ul) > a::after {
-        content: " ▾";
-    }
-
-    .menu ul ul {
-        position: absolute;
-        top: 100%;
-        left: 0;
-        z-index: 5;
-        min-width: 14rem;
-        background: var(--gris);
-        border-top: 4px solid var(--rouge);
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-    }
-
-    /* Le sous-menu apparaît au survol de la souris (:hover)
-       ou quand un de ses liens est sélectionné au clavier (:focus-within). */
-    .menu li:hover > ul,
-    .menu li:focus-within > ul {
-        display: block;
+/* Moins d'animations, à la demande du visiteur : tout s'affiche immobile */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
     }
 }

@@ -25,6 +25,7 @@ rien à pirater et ne demande aucune mise à jour de sécurité.
 8. [Enregistrer les modifications avec Git](#8-enregistrer-les-modifications-avec-git)
 9. [Publier sur l'hébergement OVH](#9-publier-sur-lhébergement-ovh)
 10. [Formulaire de contact](#10-formulaire-de-contact)
+11. [Apparence du site](#11-apparence-du-site)
 
 ---
 
@@ -41,10 +42,13 @@ javadanslesbois/
 ├── robots.txt          consignes pour les moteurs de recherche
 ├── sitemap.xml         plan du site pour les moteurs de recherche : liste de toutes les pages
 ├── assets/
-│   ├── css/style.css   toute la mise en forme du site, commentée
-│   ├── js/menu.js      met en évidence la page en cours dans le menu (facultatif)
+│   ├── css/style.css   toute la mise en forme du site, commentée (section 11)
+│   ├── fonts/          polices du site (Rye, Bricolage Grotesque) et leur licence libre
+│   ├── js/menu.js      page en cours dans le menu, bouton « Menu » sur téléphone (facultatif)
 │   ├── js/galerie.js   visionneuse des galeries photos : photo en grand, précédente / suivante (facultatif)
 │   └── img/            images optimisées pour le web, dont :
+│       ├── decor/               dessins de l'affiche 2015 : chapiteau, buissons, nuage, arabesque
+│       ├── illustrations/       le cochon canon de l'affiche 2015, détouré (accueil, page 404)
 │       ├── icone-180.png        icône pour l'écran d'accueil des téléphones
 │       └── apercu-partage.jpg   image affichée quand une page est partagée (1200 × 630)
 ├── .htaccess           réglages du serveur web (sécurité)
@@ -111,12 +115,13 @@ Les lignes entre `<!--` et `-->` sont des **commentaires** : invisibles sur le s
      (ex. `https://javadanslesbois.org/histoire.html`) ;
    - le contenu, entre `<main id="contenu">` et `</main>`.
    `modele.html` montre tous les éléments disponibles : titres, paragraphe d'introduction (`class="chapo"`),
-   listes, image avec légende, cartes vers des sous-pages (`class="cartes"`).
+   sommaire, listes, boutons, image avec légende, chiffres clés, dates, chronologie, cartes vers des
+   sous-pages (`class="cartes"`). La liste complète est en section 11.
 3. Ne **pas** toucher aux blocs « EN-TÊTE ET MENU » et « PIED DE PAGE ».
 4. Si la page doit apparaître dans le menu, l'y ajouter **dans toutes les pages** (section 5), y compris
    dans `modele.html`.
-5. Si c'est une sous-page (sous-menu), l'ajouter aussi aux cartes de la page de sa rubrique : sur téléphone,
-   les sous-menus ne s'affichent pas, et les cartes sont le seul chemin vers la sous-page.
+5. Si c'est une sous-page (sous-menu), l'ajouter aussi aux cartes de la page de sa rubrique : sur téléphone
+   sans JavaScript, les sous-menus ne s'affichent pas, et les cartes sont alors le seul chemin vers la sous-page.
 6. Ajouter la page au plan du site `sitemap.xml` : copier une ligne `<url>…</url>` et changer le nom du
    fichier. (Pour une page supprimée : retirer sa ligne.)
 
@@ -222,9 +227,11 @@ en garder une copie de sauvegarde ailleurs. Pour en ajouter une :
    Pour l'extraire de la vidéo avec FFmpeg (ici l'image à 10 minutes) :
    `ffmpeg -ss 600 -i video.mp4 -frames:v 1 -vf scale=640:-2 -q:v 4 apercu.jpg`
 4. Envoyer le MP4 par FTP dans `www/assets/video/`.
-5. Dans `videos.html`, copier un bloc `<div class="video video-4-3"><video …>…</video></div>` et le lien
-   « Télécharger » qui le suit, puis changer le nom du fichier (trois fois), l'aperçu, le titre, la durée
+5. Dans `videos.html`, copier un bloc `<article class="video-carte">…</article>` (le titre, la vidéo et le
+   lien « Télécharger »), puis changer le nom du fichier (trois fois), l'aperçu, le titre, la durée
    et le poids. Classe `video-4-3` pour une vidéo au format 4:3 ; seulement `video` pour du 16:9.
+   Les vidéos d'une même année sont regroupées dans un `<div class="videos">`, juste après le titre de
+   l'année : elles s'y rangent en grille.
 
 `preload="none"` : la vidéo n'est téléchargée que si le visiteur clique sur lecture.
 
@@ -359,3 +366,56 @@ de type captcha.
 - Aucun message reçu alors que la page dit « envoyé » : regarder dans le dossier **spam** de la boîte de
   réception.
 - Le formulaire ne fonctionne pas en ouvrant la page par double-clic : il faut le serveur, donc le site en ligne.
+
+---
+
+## 11. Apparence du site
+
+Toute la mise en forme est dans `assets/css/style.css`, organisé en sections numérotées et commenté.
+La direction artistique reprend l'affiche de la Java 2015 (le cirque, le cochon canon) dans un site
+moderne et aéré :
+
+- **Couleurs** : rouge brique, kraft, crème, olive, moutarde, gris anthracite. Elles sont définies **une
+  seule fois**, en section 2 du CSS (`--rouge`, `--kraft`…). Changer une valeur la change partout.
+- **Polices** : **Rye** (lettrage de cirque) pour les grands titres, **Bricolage Grotesque** pour le texte.
+  Les fichiers sont dans `assets/fonts/`, sous licence libre (OFL, texte de la licence à côté).
+- **Bandeau de titre** : sur chaque page, le premier titre `<h1>` de `<main>` s'affiche automatiquement dans
+  un bandeau kraft, avec l'arabesque et une lisière de buissons.
+- **Largeurs** : le texte est limité à une largeur confortable à lire ; les grilles (cartes, galeries,
+  vidéos…) sont plus larges. C'est automatique. Pour élargir un autre élément : `class="large"`, ou
+  `class="pleine-largeur"` pour aller d'un bord à l'autre de l'écran.
+
+### Éléments disponibles (exemples dans `modele.html`)
+
+| Classe | Rôle | Exemple dans |
+|---|---|---|
+| `chapo` | paragraphe d'introduction | toutes les pages |
+| `sommaire` | liens vers les parties de la page, en pastilles | `association.html` |
+| `bouton`, `bouton bouton-contour` | lien présenté comme un bouton | `index.html` |
+| `cartes` (et `cartes-affiches`) | grille de liens vers d'autres pages, avec ou sans image | `java.html` |
+| `chiffres` | chiffres clés en « tickets de cirque » | `java.html` |
+| `reperes` | grandes dates sur une ligne de temps | `association.html` |
+| `chronologie` | événements datés, avec leur affiche | `association.html` |
+| `programme` + `artiste` | fiches d'artistes en grille | `programmation-2015.html` |
+| `videos` + `video-carte` | vidéos en grille | `videos.html` |
+| `galerie` (et `galerie-entiere`) | vignettes de photos, avec visionneuse | `photos-2011.html` |
+| `annees` | liens vers l'année précédente et suivante | `photos-2011.html` |
+| `<hr>` | séparateur en forme d'arabesque | `modele.html` |
+
+L'accueil (`index.html`) a ses propres éléments : le grand visuel `une` avec le cochon canon, le bloc
+`duo` (texte et image encadrée), la `frise` des affiches et le `bandeau-sombre` de fin.
+
+### Le cochon canon
+
+Le cochon de l'accueil et de la page 404 (`assets/img/illustrations/cochon-canon.webp`) a été détouré de
+l'affiche 2015 (`assets/img/java-2015/cochon-volant-2015.jpg`) : seule une image de petite taille de
+l'affiche existe. Le canon, le jet de la fusée, le chapiteau et les buissons sont dessinés en SVG (dans
+`index.html` et `assets/img/decor/`). Si le fichier d'origine de l'illustrateur est retrouvé, il suffira
+de remplacer `cochon-canon.webp` par une version plus grande, détourée, au même cadrage.
+
+### Animations
+
+À l'accueil, le cochon sort du canon puis flotte, et les nuages dérivent (section 10 du CSS). Pour les
+visiteurs qui ont demandé « moins d'animations » dans les réglages de leur téléphone ou ordinateur,
+tout reste immobile.
+

@@ -20,8 +20,11 @@
     <meta property="og:image" content="https://javadanslesbois.org/assets/img/apercu-partage.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Bandeau de la Java dans les Bois : un chapiteau rayé dans les bois">
+    <meta property="og:image:alt" content="Java dans les Bois, 1998-2015 : le cochon de l'affiche 2015 s'envole d'un canon de cirque au-dessus d'un chapiteau, dans les bois">
     <meta name="twitter:card" content="summary_large_image">
+    <!-- Polices préchargées : le texte s'affiche plus vite dans la bonne police -->
+    <link rel="preload" href="assets/fonts/rye.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/style.css">
     <script src="assets/js/menu.js" defer></script>
 </head>
@@ -63,24 +66,86 @@
 <!-- DÉBUT CONTENU (propre à chaque page) -->
 <main id="contenu">
 
-    <h1>Bienvenue dans les bois&nbsp;!</h1>
+    <!-- Grand visuel d'ouverture : le titre et le cochon canon de l'affiche 2015.
+         Mise en forme et animations : style.css, sections 8.1 et 10. -->
+    <section class="une">
+        <img class="une-chapiteau" src="assets/img/decor/chapiteau.svg" alt="" width="120" height="120">
+        <img class="une-decor" src="assets/img/decor/buissons.svg" alt="" width="1600" height="290">
+        <img class="nuage-anime nuage-1" src="assets/img/decor/nuage.svg" alt="" width="204" height="110">
+        <img class="nuage-anime nuage-2" src="assets/img/decor/nuage.svg" alt="" width="204" height="110">
 
-    <p class="chapo">De 1995 à 2024, l'association <strong>Gwallspered</strong> a fait vivre Bégard au rythme
-        des concerts, des fest-noz et des spectacles. Son grand rendez-vous&nbsp;: la <strong>Java dans les Bois</strong>,
-        festival organisé dans la clairière du bois de Guerun, dix éditions de 1998 à 2015.</p>
+        <div class="une-texte">
+            <p class="une-surtitre">1998 – 2015</p>
+            <h1><span class="rouge">Java</span> <span class="petit">dans les</span> <span class="rouge">Bois</span></h1>
+            <p class="une-chapo">Dix éditions d'un festival un peu fou, dans la clairière du bois de Guerun,
+                à Bégard. Et trente ans de concerts, de fest-noz et de spectacles avec l'association Gwallspered.</p>
+            <p class="une-boutons">
+                <a class="bouton" href="java.html">Découvrir la Java</a>
+                <a class="bouton bouton-contour" href="mediatheque.html">Photos et vidéos</a>
+            </p>
+        </div>
 
-    <p>En mai 2024, un concert «&nbsp;Clap de fin&nbsp;» à la MJC de Bégard a refermé cette belle aventure collective.
-        Ce site en garde la mémoire&nbsp;: l'histoire de l'association, les programmations, les photos, les affiches
-        et les vidéos de trente années de fête.</p>
+        <!-- Le cochon canon : l'image détourée de l'affiche 2015, le jet et le canon dessinés ici.
+             Les coordonnées sont celles de l'illustration d'origine (cochon-volant-2015.jpg). -->
+        <div class="une-scene">
+            <svg viewBox="130 80 400 470" role="img" aria-label="Le cochon de l'affiche 2015, en combinaison et casque d'aviateur, s'envole hors d'un canon de cirque">
+                <defs>
+                    <linearGradient id="degrade-jet" x1="0" y1="0" x2="0" y2="-1" gradientUnits="objectBoundingBox">
+                        <stop offset="0" stop-color="#f4b94f"/>
+                        <stop offset="0.65" stop-color="#fbd98f"/>
+                        <stop offset="1" stop-color="#fde8b5" stop-opacity="0"/>
+                    </linearGradient>
+                </defs>
 
-    <p>L'association existe toujours, mais son activité est aujourd'hui en sommeil.</p>
+                <!-- Le canon, incliné ; son origine (0,0) est le centre de la bouche -->
+                <g transform="translate(403 440) rotate(-25)">
+                    <g class="canon">
+                        <path d="M-38,0 L-46,240 L46,240 L38,0 Z" fill="#6b6652"/>
+                        <path d="M16,0 L20,240 L46,240 L38,0 Z" fill="#5a5644"/>
+                        <path d="M0,52 l4.4,9.1 10,1.3 -7.3,6.9 1.8,9.9 -8.9,-4.8 -8.9,4.8 1.8,-9.9 -7.3,-6.9 10,-1.3 Z" fill="#fffcee"/>
+                        <ellipse rx="40" ry="13.5" fill="#9aa0a3"/>
+                        <ellipse rx="32" ry="9.5" fill="#2e2a22"/>
+                    </g>
+                    <!-- Le jet de la fusée, qui sort de la bouche du canon -->
+                    <g class="jet">
+                        <path d="M-30,0 L-62,-235 L62,-235 L30,0 Z" fill="url(#degrade-jet)"/>
+                        <g class="jet-rayons" fill="#fff6dc" opacity="0.8">
+                            <path d="M-14,0 L-30,-220 L-20,-220 L-7,0 Z"/>
+                            <path d="M6,0 L14,-225 L22,-225 L11,0 Z"/>
+                            <path d="M-2,0 L-6,-160 L-1,-160 L2,0 Z"/>
+                        </g>
+                    </g>
+                    <!-- Le bord avant de la bouche, devant le jet -->
+                    <path d="M-39,1 A40,13.5 0 0 0 39,1" fill="none" stroke="#b5babc" stroke-width="5" stroke-linecap="round"/>
+                </g>
 
-    <figure>
-        <img src="assets/img/divers/clairiere-de-guerun.jpg" alt="La clairière du bois de Guerun, à Bégard, un jour sans festival" width="877" height="250" loading="lazy">
-        <figcaption>La clairière du bois de Guerun, au calme, avant l'arrivée des lutins.</figcaption>
-    </figure>
+                <!-- Le cochon (deux groupes : l'un pour l'envol, l'autre pour le flottement) -->
+                <g class="cochon-vol">
+                    <g class="cochon-flotte">
+                        <image href="assets/img/illustrations/cochon-canon.webp" x="149" y="96" width="271" height="289"/>
+                    </g>
+                </g>
+            </svg>
+        </div>
+    </section>
 
-    <h2>À découvrir</h2>
+    <section class="duo large">
+        <div>
+            <h2>Bienvenue dans les bois&nbsp;!</h2>
+            <p class="chapo">De 1995 à 2024, l'association <strong>Gwallspered</strong> a fait vivre Bégard au rythme
+                des concerts, des fest-noz et des spectacles. Son grand rendez-vous&nbsp;: la <strong>Java dans les Bois</strong>,
+                festival organisé dans la clairière du bois de Guerun, dix éditions de 1998 à 2015.</p>
+            <p>Ce site en garde la mémoire&nbsp;: l'histoire de l'association, les programmations, les photos,
+                les affiches et les vidéos de trente années de fête.</p>
+            <p><a href="association.html">L'histoire de l'association</a></p>
+        </div>
+        <figure class="cadre-affiche">
+            <img src="assets/img/divers/clairiere-de-guerun.jpg" alt="La clairière du bois de Guerun, à Bégard, un jour sans festival" width="877" height="250" loading="lazy">
+            <figcaption>La clairière du bois de Guerun, au calme, avant l'arrivée des lutins.</figcaption>
+        </figure>
+    </section>
+
+    <h2 class="titre-section">À découvrir</h2>
     <ul class="cartes">
         <li>
             <a href="association.html">
@@ -92,7 +157,7 @@
         <li>
             <a href="java.html">
                 <img src="assets/img/java-2015/cochon-volant-2015.jpg" alt="" width="540" height="540" loading="lazy">
-                <span class="carte-titre">La Java dans les Bois</span>
+                <span class="carte-titre">La Java</span>
                 <span class="carte-texte">Le festival, ses dix éditions et ses affiches.</span>
             </a>
         </li>
@@ -111,6 +176,28 @@
             </a>
         </li>
     </ul>
+
+    <h2 class="titre-section">Dix éditions</h2>
+    <p class="intro-section">De 1998 à 2015, une Java tous les deux ans, et une affiche à chaque fois
+        (sauf pour la toute première, dont il reste <a href="videos.html#v1998">un petit film</a>).</p>
+    <ul class="frise pleine-largeur">
+        <li><a href="assets/img/editions/affiche-1999.jpg"><img src="assets/img/editions/vignettes/affiche-1999.jpg" alt="Affiche de la Java dans les Bois 1999" width="262" height="360" loading="lazy"><span class="frise-annee">1999</span> <span class="frise-texte">2<sup>e</sup> édition</span></a></li>
+        <li><a href="photos-2001.html"><img src="assets/img/editions/vignettes/affiche-2001.jpg" alt="Affiche de la Java dans les Bois 2001" width="254" height="360" loading="lazy"><span class="frise-annee">2001</span> <span class="frise-texte">3<sup>e</sup> édition</span></a></li>
+        <li><a href="photos-2003.html"><img src="assets/img/editions/vignettes/affiche-2003.jpg" alt="Affiche de la Java dans les Bois 2003" width="360" height="266" loading="lazy"><span class="frise-annee">2003</span> <span class="frise-texte">4<sup>e</sup> édition</span></a></li>
+        <li><a href="photos-2005.html"><img src="assets/img/editions/vignettes/affiche-2005.jpg" alt="Affiche de la Java dans les Bois 2005" width="244" height="360" loading="lazy"><span class="frise-annee">2005</span> <span class="frise-texte">5<sup>e</sup> édition</span></a></li>
+        <li><a href="photos-2007.html"><img src="assets/img/editions/vignettes/affiche-2007.jpg" alt="Affiche de la Java dans les Bois 2007" width="122" height="360" loading="lazy"><span class="frise-annee">2007</span> <span class="frise-texte">6<sup>e</sup> édition</span></a></li>
+        <li><a href="photos-2009.html"><img src="assets/img/editions/vignettes/affiche-2009.jpg" alt="Affiche de la Java dans les Bois 2009" width="269" height="360" loading="lazy"><span class="frise-annee">2009</span> <span class="frise-texte">7<sup>e</sup> édition</span></a></li>
+        <li><a href="photos-2011.html"><img src="assets/img/editions/vignettes/affiche-2011.jpg" alt="Affiche de la Java dans les Bois 2011" width="257" height="360" loading="lazy"><span class="frise-annee">2011</span> <span class="frise-texte">8<sup>e</sup> édition</span></a></li>
+        <li><a href="photos-2013.html"><img src="assets/img/editions/vignettes/affiche-2013.jpg" alt="Affiche de la Java dans les Bois 2013" width="252" height="360" loading="lazy"><span class="frise-annee">2013</span> <span class="frise-texte">9<sup>e</sup> édition</span></a></li>
+        <li><a href="photos-2015.html"><img src="assets/img/editions/vignettes/affiche-2015.jpg" alt="Affiche de la Java dans les Bois 2015" width="268" height="360" loading="lazy"><span class="frise-annee">2015</span> <span class="frise-texte">10<sup>e</sup> édition</span></a></li>
+    </ul>
+
+    <section class="bandeau-sombre">
+        <h2>Clap de fin</h2>
+        <p>En mai 2024, un dernier concert à la MJC de Bégard a refermé trente ans d'aventure collective.
+            L'association existe toujours, mais son activité est aujourd'hui en sommeil.</p>
+        <p><a class="bouton" href="contact.html">Écrire à l'association</a></p>
+    </section>
 
 </main>
 <!-- FIN CONTENU -->
